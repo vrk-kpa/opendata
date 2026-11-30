@@ -23,6 +23,6 @@
     "@bugron/validate-dependabot-yaml": "^0.3.3",
     "cypress": "^15.18.0",
     "del": "^9.0.1",
-    "uuid": "^14.0.0"
+    "uuid": "^14.0.3"
   }
 }
