@@ -10,7 +10,7 @@ import {Construct} from "constructs";
 
 import {ShieldStackProps} from "./shield-stack-props";
 
-import { z } from "zod";
+import * as z from "zod";
 
 export class ShieldStack extends Stack {
   constructor(scope: Construct, id: string, props: ShieldStackProps) {
@@ -338,7 +338,7 @@ export class ShieldStack extends Stack {
     rules = rules.concat(rateLimitedPathsRules)
 
     const RuleGroupSchema = z.array(
-      z.object(
+      z.strictObject(
         {
           groupName: z.string(),
           vendorName: z.string(),
@@ -350,7 +350,7 @@ export class ShieldStack extends Stack {
           ruleActionOverrideChallenges: z.array(z.string()).default([]),
           enableRequestSampling: z.boolean()
         }
-      ).strict()
+      )
     )
 
 

@@ -21,7 +21,6 @@ import {ShieldParameterStack} from "../lib/shield-parameter-stack";
 import { ClamavScannerStack } from '../lib/clamav-scanner-stack';
 import { DnssecStack } from '../lib/dnssec-stack';
 import { DnssecKeyStack } from '../lib/dnssec-key-stack';
-import {string} from "zod";
 
 // load .env file, shared with docker setup
 // mainly for ECR repo and image tag information
