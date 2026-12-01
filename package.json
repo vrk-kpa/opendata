@@ -20,7 +20,7 @@
   },
   "homepage": "https://github.com/vrk-kpa/opendata#readme",
   "dependencies": {
-    "@bugron/validate-dependabot-yaml": "^0.3.4",
+    "@bugron/validate-dependabot-yaml": "^0.3.3",
     "cypress": "^16.3.0",
     "del": "^9.0.1",
     "uuid": "^14.0.3"
