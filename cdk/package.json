@@ -18,7 +18,8 @@
     "jest": "^30.5.2",
     "ts-jest": "^29.4.15",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9"
+    "@typescript/native": "npm:typescript@^7.0",
+    "typescript": "npm:@typescript/typescript6@^6.0"
   },
   "dependencies": {
     "@aws-sdk/client-ecs": "^3.1161.0",
