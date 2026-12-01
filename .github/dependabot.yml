@@ -59,7 +59,7 @@ updates:
 - package-ecosystem: "docker"
   directory: "/drupal/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
