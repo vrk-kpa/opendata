@@ -150,6 +150,3 @@ multi-ecosystem-groups:
   cypress:
     schedule:
       interval: "weekly"
-  ckan:
-    schedule:
-      interval: "daily"
