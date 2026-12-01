@@ -4,7 +4,7 @@ const del = require('del')
 
 module.exports = defineConfig({
   projectId: 'ssb2ut',
-  env: {
+  expose: {
     resetDB: true,
     cloudStorageEnabled: false
   },

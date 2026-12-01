@@ -228,7 +228,7 @@ describe('Dataset tests',
       cy.get('button[name=save].suomifi-button-primary').click();
 
       // if cloudstorage is enabled, we wait for window.location to change
-      if (Cypress.env('cloudStorageEnabled')){
+      if (Cypress.expose('cloudStorageEnabled')){
         cy.location('pathname', {timeout: 40000}).should('not.include', '/resource/new');
       }
 

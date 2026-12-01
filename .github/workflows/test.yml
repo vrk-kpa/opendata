@@ -31,6 +31,9 @@ on:
       environment:
         description: "Changes in docker environment"
         value: ${{ jobs.detect-changes.outputs.environment }}
+      tests:
+        description: "Changes in tests"
+        value: ${{ jobs.detect-changes.outputs.tests }}
 
 
 env:
@@ -173,7 +176,8 @@ jobs:
             (needs.detect-changes.outputs.datapusher == 'true') ||
             (needs.detect-changes.outputs.assets == 'true') ||
             (needs.detect-changes.outputs.postgres == 'true') ||
-            (needs.detect-changes.outputs.environment == 'true')
+            (needs.detect-changes.outputs.environment == 'true') ||
+            (needs.detect-changes.outputs.tests == 'true')
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -226,7 +230,7 @@ jobs:
 
           module.exports = defineConfig({
             projectId: 'ssb2ut',
-            env: {
+            expose: {
               resetDB: true,
               cloudStorageEnabled: true
             },
