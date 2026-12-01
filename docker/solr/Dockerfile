@@ -1,4 +1,4 @@
-FROM solr:9.10.1@sha256:81465ca1a7089fe2cb77f0e211f9b83c808ae283567b7543d986ce6bcaa7e282
+FROM solr:9.11.0@sha256:fe67954f49b5441ad006d802bb96eef212ac4c0f7772efe2551d1c05947b0b38
 
 # switch from solr to root user
 USER root
