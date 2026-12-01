@@ -24,35 +24,35 @@ updates:
 - package-ecosystem: "docker"
   directory: "/ckan/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/solr/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/nginx/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/postgres/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/datapusher-plus/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
