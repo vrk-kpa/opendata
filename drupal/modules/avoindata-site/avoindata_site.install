@@ -1,0 +1,76 @@
+<?php
+
+/**
+ * @file
+ * Install hooks for Avoindata Site.
+ */
+
+use Drupal\node\Entity\Node;
+
+/**
+ * Creates a path alias unless an equivalent one already exists.
+ */
+function _avoindata_site_ensure_alias(string $path, string $alias, string $langcode): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('path_alias');
+  $existing = $storage->getQuery()
+    ->accessCheck(FALSE)
+    ->condition('path', $path)
+    ->condition('alias', $alias)
+    ->condition('langcode', $langcode)
+    ->range(0, 1)
+    ->execute();
+  if (!$existing) {
+    $storage->create([
+      'path' => $path,
+      'alias' => $alias,
+      'langcode' => $langcode,
+    ])->save();
+  }
+}
+
+/**
+ * Implements hook_install().
+ *
+ * This is idempotent because the module replaces the former avoindata_articles
+ * and avoindata_guide modules and may be enabled on a site that already has
+ * their content.
+ */
+function avoindata_site_install() {
+  _avoindata_site_ensure_alias('/articles', '/artikkelit', 'fi');
+  _avoindata_site_ensure_alias('/articles', '/artiklar', 'sv');
+
+  // Guide frontpage, only created if the guide has no pages yet.
+  $existing_guide = \Drupal::entityQuery('node')
+    ->accessCheck(FALSE)
+    ->condition('type', 'avoindata_guide_page')
+    ->range(0, 1)
+    ->execute();
+  if ($existing_guide) {
+    return;
+  }
+
+  $request_time = \Drupal::time()->getRequestTime();
+  $node = Node::create([
+    'type' => 'avoindata_guide_page',
+    'langcode' => 'fi',
+    'created' => $request_time,
+    'changed' => $request_time,
+    'uid' => 1,
+    'title' => 'Oppaan etusivu. ',
+    'field_content' => 'Oppaan etusivun sisältö',
+  ]);
+  $node->save();
+  _avoindata_site_ensure_alias('/node/' . $node->id(), '/kayttoohjeet', 'fi');
+
+  $node_en = $node->addTranslation('en');
+  $node_en->title = 'Guide frontpage';
+  $node_en->field_content = 'Guide frontpage content';
+  $node_en->save();
+  _avoindata_site_ensure_alias('/node/' . $node->id(), '/user-guide', 'en');
+
+  $node_sv = $node->addTranslation('sv');
+  $node_sv->title = 'Guide startsidan';
+  $node_sv->field_content = 'Guide innehåll';
+  $node_sv->save();
+  _avoindata_site_ensure_alias('/node/' . $node->id(), '/bruksanvisningar', 'sv');
+}

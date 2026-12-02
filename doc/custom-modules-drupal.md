@@ -1,28 +1,21 @@
-# Avoindata custom modules for Drupal 8
+# Avoindata custom modules for Drupal
 
-This document describes how to initialize and use our custom Drupal modules. Source code of modules can be found from [modules directory](https://github.com/vrk-kpa/opendata/tree/master/modules) and they have prefix of "avoindata-drupal". Some modules have a separate readme in their directory that might describe building or some other aspects of the module in more detail.
+This document describes our custom Drupal code. All custom functionality is in one module, `avoindata_site`, found in [drupal/modules/avoindata-site](../drupal/modules/avoindata-site), and the theme is in [drupal/modules/avoindata-theme](../drupal/modules/avoindata-theme). See the [module README](../drupal/modules/avoindata-site/README.md) for the source layout and CKEditor 5 plugin build.
 
-Many of the modules are being currently used only on the front page. The configuration in avoindata drupal theme specifies block modules that are being used in the front page and defines their placement (weight).
+Many of the components are being currently used only on the front page. The configuration in avoindata drupal theme specifies the blocks that are being used in the front page and defines their placement (weight).
 
-## Avoindata modules
+## Avoindata Site module
 
-Modules are installed and enabled within ansible Drupal role. Adding or removing a custom module requires changing the [custom_modules list](https://github.com/vrk-kpa/opendata/blob/master/ansible/roles/Ddupal/vars/main.yml)  that in Drupal role vars.
-
+The module is enabled by `drupal/scripts/init_drupal.sh`. The components below are all part of `avoindata_site`.
 
 ### Avoindata articles
 
 Module for displaying a list of published avoindata articles. Module also allows users to filter the list with search functionality.
 
-More information how to build the frontend for this module can be found from module specific [readme](https://github.com/vrk-kpa/opendata/blob/master/modules/avoindata-drupal-articles/README.md).
-
 ### Avoindata categories
 
 Avoindata categories module. Displays list of CKAN categories (groups) in the frontpage.
 
-
-### Avoindata events
-
-Avoindata events module displays upcoming and past open data events and allows users to search these events from the list. One can also find a link to submit an event to the site from the avoindata events page.
 
 ### Avoindata footer
 
@@ -30,7 +23,7 @@ Avoindata footer module is used to display the site footer. The footer block als
 
 ### Avoindata guide
 
-Avoindata guide module provides user guide for site users and displays the Avoindata Guide nodes. Templating for this module can be found under avoindata-drupal-theme.
+Avoindata guide module provides user guide for site users and displays the Avoindata Guide nodes. Templating for this content type can be found under avoindata-theme.
 
 ### Avoindata header
 
