@@ -80,7 +80,7 @@ updates:
 - package-ecosystem: "npm"
   directories:
     - "/opendata-assets/"
-    - "/drupal/modules/avoindata-ckeditor5-plugins"
+    - "/drupal/modules/avoindata-site/ckeditor5"
   cooldown:
     default-days: 7
   schedule:
