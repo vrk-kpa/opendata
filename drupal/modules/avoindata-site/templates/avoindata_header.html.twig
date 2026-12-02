@@ -1,0 +1,40 @@
+{{ attach_library('avoindata_site/avoindata_header') }}
+
+
+{# Header #}
+<nav id="first-navbar" class="navbar first-navbar navbar-default navbar-expand-lg">
+{% block header %}
+  {{ drupal_region('top_bar') }}
+{% endblock %}
+</nav>
+
+{# Navbar #}
+{% block navbar %}
+{%
+  set navbar_classes = [
+    'navbar',
+    theme.settings.navbar_inverse ? 'navbar-inverse' : 'navbar-default',
+    theme.settings.navbar_position ? 'navbar-' ~ theme.settings.navbar_position|clean_class,
+    'second-navbar',
+  ]
+%}
+<nav class="navbar navbar-default" id="second-navbar">
+  <div class="second-navbar-container">
+    <div class="navbar-header">
+      {{ drupal_region('navigation') }}
+    </div>
+
+
+    <a class="link-button borderless external" href="https://suojattudata.suomi.fi" target="_blank">
+      {% trans %}
+      Suomi.fi Restricted Data
+      {% endtrans %}
+    </a>
+  </div>
+</nav>
+{% endblock %}
+
+{# Service Message #}
+{% block service_message %}
+  {{ drupal_region('service_message') }}
+{% endblock %}
