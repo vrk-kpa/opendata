@@ -10,7 +10,7 @@ import {
   Stack
 } from 'aws-cdk-lib';
 import * as elb from 'aws-cdk-lib/aws-elasticloadbalancingv2';
-import {ApplicationProtocol, IpAddressType} from 'aws-cdk-lib/aws-elasticloadbalancingv2';
+import {ApplicationProtocol, IpAddressType, SslPolicy} from 'aws-cdk-lib/aws-elasticloadbalancingv2';
 import {Construct} from 'constructs';
 
 import {ElbStackProps} from './elb-stack-props';
@@ -130,6 +130,7 @@ export class LoadBalancerStack extends Stack {
       port: 443,
       open: true,
       certificates: [certificate],
+      sslPolicy: SslPolicy.TLS13_12_PQ
     })
 
 
