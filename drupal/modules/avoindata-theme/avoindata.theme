@@ -277,24 +277,6 @@ function avoindata_preprocess_node(&$variables){
   $variables['date_format'] = $dateFormats[$language];
 }
 
-function avoindata_site_logo_path() {
-  $language = \Drupal::languageManager()->getCurrentLanguage()->getId();
-  $environment = theme_get_setting('environment');
-  
-  if ($environment == 'prod') {
-    $logo = '/images/logo/logo_prod';
-  } else {
-    $logo = '/images/logo/logo_dev';
-  }
-
-  if ($language == 'fi' || $language == 'sv' || $language == 'en') {
-    $logo = $logo . '_' . $language;
-  }
-
-  $theme_path = \Drupal::theme()->getActiveTheme()->getPath();
-  return base_path() . $theme_path . $logo . '.svg';
-}
-
 function avoindata_preprocess_block__avoindata_sitebranding(&$variables) {
-  $variables['site_logo'] = avoindata_site_logo_path();
+  $variables['site_logo'] = \Drupal::service('avoindata_site.site_logo')->getPath();
 }

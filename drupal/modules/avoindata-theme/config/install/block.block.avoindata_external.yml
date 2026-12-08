@@ -2,6 +2,7 @@ langcode: fi
 status: true
 dependencies:
   module:
+    - avoindata_site
     - system
   theme:
     - avoindata
@@ -14,7 +15,7 @@ plugin: avoindata_external
 settings:
   id: avoindata_external
   label: 'Avoindata External'
-  provider: avoindata_external
+  provider: avoindata_site
   label_display: '0'
 visibility:
   request_path:
