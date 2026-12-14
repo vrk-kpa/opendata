@@ -3475,17 +3475,17 @@
         },
         {
             "name": "drupal/upgrade_status",
-            "version": "5.0.0",
+            "version": "5.1.0",
             "source": {
                 "type": "git",
                 "url": "https://git.drupalcode.org/project/upgrade_status.git",
-                "reference": "5.0.0"
+                "reference": "5.1.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://ftp.drupal.org/files/projects/upgrade_status-5.0.0.zip",
-                "reference": "5.0.0",
-                "shasum": "01bafd24c5bf6f1cf9bc928185c945f1e7c94b0c"
+                "url": "https://ftp.drupal.org/files/projects/upgrade_status-5.1.0.zip",
+                "reference": "5.1.0",
+                "shasum": "c14d73b46c9d9ecea420f2cb8398a6e7e3f2985e"
             },
             "require": {
                 "drupal/core": "^10.4 || ^11 || ^12",
@@ -3500,8 +3500,8 @@
             "type": "drupal-module",
             "extra": {
                 "drupal": {
-                    "version": "5.0.0",
-                    "datestamp": "1794828608",
+                    "version": "5.1.0",
+                    "datestamp": "1796198853",
                     "security-coverage": {
                         "status": "covered",
                         "message": "Covered by Drupal's security advisory policy"
