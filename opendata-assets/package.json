@@ -5,7 +5,7 @@
   "repository": "https://github.com/vrk-kpa/opendata/",
   "type": "module",
   "devDependencies": {
-    "@ronilaukkarinen/gulp-stylelint": "^14.1.1",
+    "@ronilaukkarinen/gulp-stylelint": "^14.1.2",
     "autoprefixer": "^10.6.2",
     "del": "^9.0.1",
     "extend": "^3.0.2",
