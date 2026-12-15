@@ -506,6 +506,15 @@ class TestSchema:
         interoperability_result = interoperability_datasets[0]
         assert interoperability_result['title'] == interoperability_dataset['title']
 
+    @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index')
+    def test_indexing_with_stored_dataset(self):
+        opendata_dict = create_minimal_dataset()
+        opendata_dataset = Dataset(**opendata_dict)
+
+        from ckan.lib.search import index_for
+        package_index = index_for(model.Package)
+        package_index.index_package(opendata_dataset)
+
 
 class TestActions:
     @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index')
