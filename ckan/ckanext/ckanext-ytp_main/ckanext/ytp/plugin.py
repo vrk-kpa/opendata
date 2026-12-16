@@ -439,7 +439,6 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
 
     def before_dataset_index(self, pkg_dict):
         pkg_dict = pkg_dict.copy()
-        log.info("ytp.before_dataset_index")
         if 'tags' in pkg_dict:
             tags = pkg_dict['tags']
             if tags:
