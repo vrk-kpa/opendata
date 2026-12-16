@@ -73,7 +73,7 @@
     background-color: tokens.$fi-color-white-base;
 
     // Because margin is added on both sides, make it only half of margin
-    margin: 0 ($margin-x__showcase-item / 2) $margin-y__showcase-item ($margin-x__showcase-item / 2);
+    margin: 0 ($margin-x__showcase-item / 2) $margin-y__showcase-item;
     float: none;
     border: none;
     width: auto;

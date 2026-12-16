@@ -29,7 +29,8 @@
     color: tokens.$fi-color-highlight-base;
     margin-top: 0;
     margin-bottom: tokens.$fi-spacing-xs;
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: break-word;
 
     a {
       color: tokens.$fi-color-highlight-base;

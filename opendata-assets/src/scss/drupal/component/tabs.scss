@@ -63,7 +63,7 @@
       > a,
       > a:hover,
       > a:focus {
-        border-color: transparent $nav-tabs-border-color $nav-tabs-border-color $nav-tabs-border-color;
+        border-color: transparent $nav-tabs-border-color $nav-tabs-border-color;
       }
     }
   }
@@ -95,7 +95,7 @@
   }
 
   > .tab-content {
-    border-radius: 0 $border-radius-base $border-radius-base $border-radius-base;
+    border-radius: 0 $border-radius-base $border-radius-base;
     border: 1px solid $nav-tabs-border-color;
     box-shadow: 0 1px 1px rgb(0 0 0 / 5%);
     overflow: hidden;

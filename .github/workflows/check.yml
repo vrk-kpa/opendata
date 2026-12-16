@@ -79,6 +79,6 @@ jobs:
         working-directory: ./opendata-assets
 
       - name: run stylelint
-        run: npx stylelint "src/scss" -f github
+        run: npx stylelint "src/scss"
         working-directory: ./opendata-assets
 
