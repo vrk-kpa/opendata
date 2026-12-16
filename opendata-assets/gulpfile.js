@@ -16,7 +16,6 @@ const sass = gulpSass(dartSass);
 import template from "gulp-template";
 import npmDist from "gulp-npm-dist";
 import rename from "gulp-rename";
-import gulpStylelint from "@ronilaukkarinen/gulp-stylelint";
 
 const timestamp = new Date().getTime();
 
@@ -287,16 +286,3 @@ const build = gulp.series(clean, copyFontawesomeScss, gulp.parallel(
 ))
 
 export default build;
-
-
-export const lint = (done) => {
-  pump([
-    gulp.src(paths.src.scss + '/**/*.scss'),
-    gulpStylelint({
-      failAfterError: true,
-      reporters: [
-        {formatter: 'string', console: true}
-      ]
-    })
-  ], done)
-}
