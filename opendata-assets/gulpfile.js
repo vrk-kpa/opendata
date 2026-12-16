@@ -3,7 +3,7 @@ import {deleteAsync} from 'del';
 import pump from "pump";
 import base64 from "gulp-base64-inline";
 import concat from "gulp-concat";
-import imagemin from "gulp-imagemin";
+import imagemin, {mozjpeg, optipng, svgo} from "gulp-imagemin";
 import imageminJpegoptim from "imagemin-jpegoptim";
 import sourcemaps from "gulp-sourcemaps";
 import prefixer from "gulp-autoprefixer";
@@ -83,15 +83,20 @@ const images = (done) => {
   pump([
     gulp.src(paths.src.images, {encoding: false}),
     imagemin([
-      imagemin.mozjpeg(),
-      imagemin.optipng(),
+      mozjpeg(),
+      optipng(),
       imageminJpegoptim({
         max: 90
       }),
-      imagemin.svgo({
+      svgo({
         plugins: [
-          {removeViewBox: true},
-          {cleanupIDs: false}
+          {
+            name: 'removeViewBox',
+            active: true
+          },
+          {
+            name: 'cleanupIDs',
+            active: false}
         ]
       })
     ]),
@@ -180,7 +185,7 @@ const toolbarIcons = (done) => {
   pump([
     gulp.src('src/toolbar-icons/*.svg'),
     imagemin([
-      imagemin.svgo()
+      svgo()
     ]),
     gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/icons"),
   ], done)
