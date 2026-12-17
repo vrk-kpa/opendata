@@ -8,8 +8,6 @@
 
 alembic==1.13.2
     # via ckan
-async-timeout==4.0.3
-    # via ckan
 babel==2.18.0
     # via
     #   ckan
@@ -31,7 +29,7 @@ charset-normalizer==3.3.2
     #   ckan
     #   requests
 # Removed manually
-# ckan[requirements] @ git+https://github.com/ckan/ckan.git@ckan-2.11.7
+# ckan[requirements] @ git+https://github.com/ckan/ckan.git@ckan-2.11.8
     # via -r ckan-requirements.in
 click==8.1.7
     # via
@@ -83,7 +81,7 @@ mako==1.4.2
     # via
     #   alembic
     #   ckan
-markdown==3.10.2
+markdown==3.11.4
     # via ckan
 markupsafe==2.1.5
     # via
@@ -159,8 +157,6 @@ sqlalchemy2-stubs==0.0.2a38
     # via
     #   ckan
     #   sqlalchemy
-tomli==2.0.1
-    # via ckan
 typing-extensions==4.12.2
     # via
     #   alembic
