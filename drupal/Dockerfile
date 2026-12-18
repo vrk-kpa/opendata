@@ -4,7 +4,7 @@ ARG SECRET_NPMRC
 #
 # Drupal build, minor tagged as composers handles specific version
 #
-FROM drupal:11.4-php8.4-fpm-alpine3.23@sha256:43f84f61588b984286847f9e9cc4eae1e19569aada3847f5b8c1b90bff1e647d AS drupal_build
+FROM drupal:11.4-php8.4-fpm-alpine3.23@sha256:da90fbcdf5a8f33aec048ddbc30e7cece7a1e23d4bdeec1bf14633c3ce616500 AS drupal_build
 
 # install required packages
 RUN apk add --no-cache \
