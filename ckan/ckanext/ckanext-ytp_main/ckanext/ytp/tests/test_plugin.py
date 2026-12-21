@@ -511,10 +511,12 @@ class TestSchema:
         opendata_dict = create_minimal_dataset()
         opendata_dataset = Dataset(**opendata_dict)
 
-        from ckan.lib.search import index_for
-        package_index = index_for(model.Package)
-        package_index.index_package(opendata_dataset)
-
+        try:
+            from ckan.lib.search import index_for, SearchIndexError
+            package_index = index_for(model.Package)
+            package_index.index_package(opendata_dataset)
+        except SearchIndexError:
+            pytest.fail("Indexing failed")
 
 class TestActions:
     @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index')
