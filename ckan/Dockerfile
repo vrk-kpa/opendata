@@ -221,10 +221,10 @@ FROM ckan_build AS ckan_development
 
 ENV DEV_MODE=true
 
+COPY dev-requirements.txt .
 RUN \
   # install ckan dev requirements
-  uv pip install --system -r ${CKAN_DIR}/dev-requirements.txt && \
-  uv pip install --system pytest-ckan && \
+  uv pip install --system -r dev-requirements.txt && \
   # enable sudo for ckan user
   apk add --no-cache sudo && \
   addgroup sudo && \
