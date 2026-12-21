@@ -60,6 +60,7 @@ FROM configured_base AS base_ckan
 RUN \
   apk add --no-cache \
       git \
+      uv \
       gettext \
       curl \
       postgresql-client \
@@ -83,7 +84,7 @@ RUN \
   mkdir -p ${SRC_DIR} && \
   mkdir -p ${DATA_DIR} && \
   # Install CKAN and requirements
-  pip install  --find-links=/srv/app/wheels -r requirements.txt && \
+  uv pip install --system --find-links=/srv/app/wheels -r requirements.txt && \
   # Configure environment
   addgroup -g 92 ckan && \
   adduser -u 92 -h ${APP_DIR} -H -D -G ckan ckan && \
@@ -144,7 +145,7 @@ RUN \
       libpq-dev \
       util-linux \
       nfs-utils && \
-  pip install \
+  uv pip install --system \
     jinja2-cli \
     supervisor \
     cryptography \
@@ -222,8 +223,8 @@ ENV DEV_MODE=true
 
 RUN \
   # install ckan dev requirements
-  pip install -r ${SRC_DIR}/ckan/dev-requirements.txt && \
-  pip install pytest-ckan && \
+  uv pip install --system -r ${CKAN_DIR}/dev-requirements.txt && \
+  uv pip install --system pytest-ckan && \
   # enable sudo for ckan user
   apk add --no-cache sudo && \
   addgroup sudo && \
@@ -261,7 +262,7 @@ COPY ckanext/ ${EXT_DIR}/
 FROM ckan_build AS production
 
 # Install uwsgitop for stats analyzing
-RUN pip install uwsgitop
+RUN uv pip install --system uwsgitop
 
 # Install extension requirements (order in ascending probability of changes)
 COPY ckanext/ckanext-forcetranslation/requirements.txt ${EXT_DIR}/ckanext-forcetranslation/requirements.txt
