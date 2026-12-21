@@ -6,7 +6,6 @@ ARG SECRET_NPMRC
 #
 FROM public.ecr.aws/docker/library/python:3.12.13-alpine3.23@sha256:601d3d3797e90e2534782e69c85fafb7971b43f24c7b1b079b7e48dd435e458d AS configured_base
 
-ENV CKAN_VERSION=2.11.8
 ENV APP_DIR=/srv/app
 ENV SRC_DIR=${APP_DIR}/src
 ENV CKAN_DIR=/usr/local/lib/python3.12/site-packages/ckan \
@@ -44,12 +43,12 @@ RUN \
     libffi-dev \
     libxml2-dev \
     libxslt-dev
-
+COPY requirements.txt .
 RUN \
   # Create the src and pip cache directory
   mkdir -p ${SRC_DIR} && \
   # Fetch and build CKAN and requirements
-  pip wheel --wheel-dir=/wheels "ckan[requirements]==${CKAN_VERSION}" "uWSGI==2.0.31"
+  pip wheel --wheel-dir=/wheels -r requirements.txt
 
 
 #
@@ -76,6 +75,7 @@ RUN \
 COPY --from=base_ckan_build /wheels /srv/app/wheels
 
 # Copy configuration
+COPY requirements.txt .
 COPY setup/app ${APP_DIR}
 
 RUN \
@@ -83,7 +83,7 @@ RUN \
   mkdir -p ${SRC_DIR} && \
   mkdir -p ${DATA_DIR} && \
   # Install CKAN and requirements
-  pip install  --find-links=/srv/app/wheels "ckan[requirements]==${CKAN_VERSION}" "uWSGI==2.0.31" && \
+  pip install  --find-links=/srv/app/wheels -r requirements.txt && \
   # Configure environment
   addgroup -g 92 ckan && \
   adduser -u 92 -h ${APP_DIR} -H -D -G ckan ckan && \
