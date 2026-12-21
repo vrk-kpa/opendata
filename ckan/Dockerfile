@@ -162,18 +162,18 @@ COPY data ${DATA_DIR}_base
 COPY templates ${TEMPLATE_DIR}
 COPY supervisor ${SUPERV_DIR}
 COPY cron ${CRON_DIR}
-COPY src/ckan/patches ${SRC_DIR}/patches
+COPY src/ckan/patches ${SRC_DIR}/ckan/patches
 
 # apply patches
 RUN cd ${CKAN_DIR}/.. && \
-    patch --strip=1 --input=${SRC_DIR}/patches/enable_multiple_image_uploads.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/remove-ckan-fontawesome.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/group_include_extras.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/remove_gravatar.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/implement_is_required_for_image_upload.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/add_drafts_to_search.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/iauthenticator_fix.patch && \
-    patch --strip=1 --input=${SRC_DIR}/patches/add_check_if_old_api_keys_are_used.patch
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/enable_multiple_image_uploads.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/remove-ckan-fontawesome.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/group_include_extras.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/remove_gravatar.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/implement_is_required_for_image_upload.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/add_drafts_to_search.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/iauthenticator_fix.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/add_check_if_old_api_keys_are_used.patch
 
 RUN \
   # Make scripts executable
