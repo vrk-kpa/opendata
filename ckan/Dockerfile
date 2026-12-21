@@ -6,9 +6,10 @@ ARG SECRET_NPMRC
 #
 FROM public.ecr.aws/docker/library/python:3.12.13-alpine3.23@sha256:601d3d3797e90e2534782e69c85fafb7971b43f24c7b1b079b7e48dd435e458d AS configured_base
 
+ENV CKAN_VERSION=2.11.8
 ENV APP_DIR=/srv/app
 ENV SRC_DIR=${APP_DIR}/src
-ENV CKAN_DIR=${SRC_DIR}/ckan \
+ENV CKAN_DIR=/usr/local/lib/python3.12/site-packages/ckan \
     DATA_DIR=${APP_DIR}/data
 WORKDIR ${APP_DIR}
 COPY pip.conf /etc/pip.conf
@@ -44,13 +45,11 @@ RUN \
     libxml2-dev \
     libxslt-dev
 
-COPY ckan-requirements.txt .
-
 RUN \
   # Create the src and pip cache directory
   mkdir -p ${SRC_DIR} && \
   # Fetch and build CKAN and requirements
-  pip wheel --wheel-dir=/wheels -r ckan-requirements.txt
+  pip wheel --wheel-dir=/wheels "ckan[requirements]==${CKAN_VERSION}" "uWSGI==2.0.31"
 
 
 #
@@ -77,7 +76,6 @@ RUN \
 COPY --from=base_ckan_build /wheels /srv/app/wheels
 
 # Copy configuration
-COPY ckan-requirements.txt ${SRC_DIR}/ckan-requirements.txt
 COPY setup/app ${APP_DIR}
 
 RUN \
@@ -85,8 +83,7 @@ RUN \
   mkdir -p ${SRC_DIR} && \
   mkdir -p ${DATA_DIR} && \
   # Install CKAN and requirements
-  pip install --find-links=/srv/app/wheels -r ${SRC_DIR}/ckan-requirements.txt && \
-  pip install -e git+https://github.com/ckan/ckan.git@ckan-2.11.8#egg=ckan && \
+  pip install  --find-links=/srv/app/wheels "ckan[requirements]==${CKAN_VERSION}" "uWSGI==2.0.31" && \
   # Configure environment
   addgroup -g 92 ckan && \
   adduser -u 92 -h ${APP_DIR} -H -D -G ckan ckan && \
@@ -165,18 +162,18 @@ COPY data ${DATA_DIR}_base
 COPY templates ${TEMPLATE_DIR}
 COPY supervisor ${SUPERV_DIR}
 COPY cron ${CRON_DIR}
-COPY src/ckan/patches ${SRC_DIR}/ckan/patches
+COPY src/ckan/patches ${SRC_DIR}/patches
 
 # apply patches
-RUN cd ${SRC_DIR}/ckan && \
-    patch --strip=1 --input=patches/enable_multiple_image_uploads.patch && \
-    patch --strip=1 --input=patches/remove-ckan-fontawesome.patch && \
-    patch --strip=1 --input=patches/group_include_extras.patch && \
-    patch --strip=1 --input=patches/remove_gravatar.patch && \
-    patch --strip=1 --input=patches/implement_is_required_for_image_upload.patch && \
-    patch --strip=1 --input=patches/add_drafts_to_search.patch && \
-    patch --strip=1 --input=patches/iauthenticator_fix.patch && \
-    patch --strip=1 --input=patches/add_check_if_old_api_keys_are_used.patch
+RUN cd ${CKAN_DIR}/.. && \
+    patch --strip=1 --input=${SRC_DIR}/patches/enable_multiple_image_uploads.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/remove-ckan-fontawesome.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/group_include_extras.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/remove_gravatar.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/implement_is_required_for_image_upload.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/add_drafts_to_search.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/iauthenticator_fix.patch && \
+    patch --strip=1 --input=${SRC_DIR}/patches/add_check_if_old_api_keys_are_used.patch
 
 RUN \
   # Make scripts executable
