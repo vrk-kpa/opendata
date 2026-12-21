@@ -479,7 +479,10 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
             # Add only if not already there
             if not prop_json:
                 continue
-            prop_value = json.loads(prop_json)
+            if isinstance(prop_json, dict):
+                prop_value = prop_json
+            else:
+                prop_value = json.loads(prop_json)
             # Add for each language
             for lang in languages:
                 if isinstance(prop_value, dict) and prop_value.get(lang):
@@ -497,6 +500,11 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
 
         if pkg_dict.get('highvalue_category'):
             pkg_dict['vocab_highvalue_category'] = json.loads(pkg_dict.get('highvalue_category'))
+
+        # Transform translated json dicts into strings
+        for key, value in pkg_dict.items():
+            if 'translated' in key and isinstance(value, dict):
+                pkg_dict[key] = json.dumps(value)
 
         return pkg_dict
 
