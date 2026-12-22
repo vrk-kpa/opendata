@@ -479,10 +479,10 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
             # Add only if not already there
             if not prop_json:
                 continue
-            if isinstance(prop_json, dict):
-                prop_value = prop_json
-            else:
+            if isinstance(prop_json, str):
                 prop_value = json.loads(prop_json)
+            else:
+                prop_value = prop_json
             # Add for each language
             for lang in languages:
                 if isinstance(prop_value, dict) and prop_value.get(lang):
