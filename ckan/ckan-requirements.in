@@ -1,0 +1,6 @@
+# This file defines the used CKAN version and any overrides
+# Compile with pip-compile to produce the ckan-requirements.txt used in build
+ckan[requirements]==2.11.8
+
+# Runtime requirements
+uWSGI==2.0.31

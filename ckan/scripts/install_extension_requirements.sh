@@ -11,6 +11,7 @@ pip_install() {
 
   echo "pip_install: installing $1 ..."
 
+  # Uses pip because uv does not support -e with git urls
   pip install -r "$1"
 }
 

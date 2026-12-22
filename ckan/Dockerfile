@@ -25,6 +25,7 @@ FROM configured_base AS base_ckan_build
 RUN \
   apk add --no-cache \
     bash \
+    uv \
     python3-dev \
     git \
     curl \
@@ -43,12 +44,12 @@ RUN \
     libffi-dev \
     libxml2-dev \
     libxslt-dev
-COPY requirements.txt .
+COPY ckan-requirements.txt .
 RUN \
   # Create the src and pip cache directory
   mkdir -p ${SRC_DIR} && \
   # Fetch and build CKAN and requirements
-  pip wheel --wheel-dir=/wheels -r requirements.txt
+  pip wheel --wheel-dir=/wheels -r ckan-requirements.txt
 
 
 #
@@ -76,7 +77,7 @@ RUN \
 COPY --from=base_ckan_build /wheels /srv/app/wheels
 
 # Copy configuration
-COPY requirements.txt .
+COPY ckan-requirements.txt .
 COPY setup/app ${APP_DIR}
 
 RUN \
@@ -84,7 +85,7 @@ RUN \
   mkdir -p ${SRC_DIR} && \
   mkdir -p ${DATA_DIR} && \
   # Install CKAN and requirements
-  uv pip install --system --find-links=/srv/app/wheels -r requirements.txt && \
+  uv pip install --system --find-links=/srv/app/wheels -r ckan-requirements.txt && \
   # Configure environment
   addgroup -g 92 ckan && \
   adduser -u 92 -h ${APP_DIR} -H -D -G ckan ckan && \
@@ -127,6 +128,9 @@ ENV PROJ_DIR=/usr \
     EXT_DIR=${APP_DIR}/ckanext \
     WWW_DIR=/var/www
 
+# Copy runtime requirements file
+COPY requirements.txt .
+
 # Install required packages
 RUN \
   apk add --no-cache \
@@ -144,18 +148,9 @@ RUN \
       geos-dev \
       libpq-dev \
       util-linux \
-      nfs-utils && \
-  uv pip install --system \
-    jinja2-cli \
-    supervisor \
-    cryptography \
-    ndg-httpsclient \
-    pyasn1 \
-    polib \
-    botocore \
-    "numpy < 2" \
-    boto \
-    boto3
+      nfs-utils
+
+RUN uv pip install --system -r requirements.txt
 
 # copy app files
 COPY scripts ${SCRIPT_DIR}
@@ -239,32 +234,14 @@ USER ckan
 
 ENTRYPOINT ["/srv/app/scripts/entrypoint_ckan.sh"]
 
-#
-# Modules build (for production)
-#
-FROM configured_base AS modules_build
-
-# setup env vars:
-ENV APP_DIR=/srv/app \
-    EXT_DIR=${APP_DIR}/ckanext
-
-# install required packages
-RUN apk add --no-cache curl nodejs libjpeg
-
-# Copy extensions
-COPY ckanext/ ${EXT_DIR}/
-
-# Add module configuration here
-
+# 
 #
 # Production image
 #
 FROM ckan_build AS production
 
-# Install uwsgitop for stats analyzing
-RUN uv pip install --system uwsgitop
-
 # Install extension requirements (order in ascending probability of changes)
+# This is done separately so a change in extension code does not reinstall requirements when building images
 COPY ckanext/ckanext-forcetranslation/requirements.txt ${EXT_DIR}/ckanext-forcetranslation/requirements.txt
 COPY ckanext/ckanext-archiver/requirements.txt ${EXT_DIR}/ckanext-archiver/requirements.txt
 COPY ckanext/ckanext-dcat/requirements.txt ${EXT_DIR}/ckanext-dcat/requirements.txt
@@ -288,8 +265,8 @@ COPY ckanext/ckanext-apis/requirements.txt ${EXT_DIR}/ckanext-apis/requirements.
 COPY ckanext/ckanext-ytp_main/requirements.txt ${EXT_DIR}/ckanext-ytp_main/requirements.txt
 RUN ${SCRIPT_DIR}/install_extension_requirements.sh
 
-# copy extensions
-COPY --from=modules_build ${EXT_DIR} ${EXT_DIR}
+# copy extension code
+COPY ckanext/ ${EXT_DIR}/
 
 RUN \
   # install extensions
