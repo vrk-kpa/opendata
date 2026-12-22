@@ -507,7 +507,7 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
 
         # Transform translated json dicts into strings
         for key, value in pkg_dict.items():
-            if 'translated' in key and isinstance(value, dict):
+            if 'translated' in key and not isinstance(value, str):
                 pkg_dict[key] = json.dumps(value)
 
         return pkg_dict
