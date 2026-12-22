@@ -637,7 +637,7 @@ def convert_to_json_compatible_str_if_str(value):
             json.loads(value)
         except ValueError:
             value = json.dumps({'fi': value})
-        return value
+    return value
 
 
 def empty_string_if_value_missing(key, data, errors, context):

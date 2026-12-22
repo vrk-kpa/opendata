@@ -439,7 +439,6 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
 
     def before_dataset_index(self, pkg_dict):
         pkg_dict = pkg_dict.copy()
-        log.info("ytp.before_dataset_index")
         if 'tags' in pkg_dict:
             tags = pkg_dict['tags']
             if tags:
@@ -480,7 +479,10 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
             # Add only if not already there
             if not prop_json:
                 continue
-            prop_value = json.loads(prop_json)
+            if isinstance(prop_json, str):
+                prop_value = json.loads(prop_json)
+            else:
+                prop_value = prop_json
             # Add for each language
             for lang in languages:
                 if isinstance(prop_value, dict) and prop_value.get(lang):
@@ -497,7 +499,16 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
                 pkg_dict['producer_type'] = org['producer_type']
 
         if pkg_dict.get('highvalue_category'):
-            pkg_dict['vocab_highvalue_category'] = json.loads(pkg_dict.get('highvalue_category'))
+            if isinstance(pkg_dict['highvalue_category'], str):
+                pkg_dict['vocab_highvalue_category'] = json.loads(pkg_dict.get('highvalue_category'))
+            else:
+                pkg_dict['vocab_highvalue_category'] = pkg_dict['highvalue_category']
+                pkg_dict['highvalue_category'] = json.dumps(pkg_dict['highvalue_category'])
+
+        # Transform translated json dicts into strings
+        for key, value in pkg_dict.items():
+            if 'translated' in key and not isinstance(value, str):
+                pkg_dict[key] = json.dumps(value)
 
         return pkg_dict
 
