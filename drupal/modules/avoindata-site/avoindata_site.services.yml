@@ -1,0 +1,16 @@
+services:
+  avoindata_site.site_logo:
+    class: Drupal\avoindata_site\Service\SiteLogo
+    arguments: ['@language_manager', '@theme.manager']
+
+  avoindata_site.header_lazy_builder:
+    class: Drupal\avoindata_site\LazyBuilder\HeaderLazyBuilder
+    arguments: ['@current_user']
+
+  avoindata_site.hero_lazy_builder:
+    class: Drupal\avoindata_site\LazyBuilder\HeroLazyBuilder
+    arguments: ['@http_client', '@language_manager']
+
+  avoindata_site.categories_lazy_builder:
+    class: Drupal\avoindata_site\LazyBuilder\CategoriesLazyBuilder
+    arguments: ['@http_client', '@language_manager']

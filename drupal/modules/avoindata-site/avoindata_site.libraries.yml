@@ -1,0 +1,77 @@
+avoindata_header:
+  version: 1.x
+  js:
+    js/avoindata_header.js: {}
+
+avoindata_hero:
+  version: 1.x
+  js:
+    js/avoindata-hero.js: {}
+
+avoindata_articles:
+  version: 1.x
+  js:
+    js/avoindata_articles.js: {}
+
+# CKEditor 5 plugins. Built from ckeditor5/src into js/ckeditor5/ by webpack.
+
+avoindataExternalLink:
+  css:
+    theme:
+      ckeditor5/css/styles.css: {}
+  js:
+    js/ckeditor5/avoindataExternalLink.js: { preprocess: false, minified: true }
+  dependencies:
+    - core/ckeditor5
+
+avoindataExpander:
+  css:
+    theme:
+      ckeditor5/css/styles.css: {}
+  js:
+    js/ckeditor5/avoindataExpander.js: { preprocess: false, minified: false }
+  dependencies:
+    - core/ckeditor5
+
+avoindataNote:
+  css:
+    theme:
+      ckeditor5/css/styles.css: {}
+  js:
+    js/ckeditor5/avoindataNote.js: { preprocess: false, minified: false }
+  dependencies:
+    - core/ckeditor5
+
+avoindataHint:
+  css:
+    theme:
+      ckeditor5/css/styles.css: {}
+  js:
+    js/ckeditor5/avoindataHint.js: { preprocess: false, minified: false }
+  dependencies:
+    - core/ckeditor5
+
+avoindataExample:
+  css:
+    theme:
+      ckeditor5/css/styles.css: {}
+  js:
+    js/ckeditor5/avoindataExample.js: { preprocess: false, minified: false }
+  dependencies:
+    - core/ckeditor5
+
+avoindataSection:
+  css:
+    theme:
+      ckeditor5/css/styles.css: {}
+  js:
+    js/ckeditor5/avoindataSection.js: { preprocess: false, minified: false }
+  dependencies:
+    - core/ckeditor5
+
+# Loaded in the text format configuration form to provide styling for the icon
+# used in toolbar config.
+toolbarIcons:
+  css:
+    theme:
+      ckeditor5/css/toolbar-icons.css: {}

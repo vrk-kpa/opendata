@@ -32,7 +32,7 @@ const paths = {
     fonts: "src/fonts/**/*",
     fontsCss: "src/scss/fonts.scss",
     scripts: "src/scripts/**/*",
-    drupal_avoindata_header: "../drupal/modules/avoindata-header/src/js/avoindata_header.js",
+    drupal_avoindata_header: "../drupal/modules/avoindata-site/js/avoindata_header.js",
     bootstrap_styles: "./node_modules/bootstrap/scss/",
     bootstrap_scripts: "./node_modules/bootstrap/js/dist/*",
   },
@@ -176,7 +176,7 @@ const drupal =  (done) => {
      }),
      template({timestamp: timestamp}),
      concat("styles.css"),
-     gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/css")
+     gulp.dest("../drupal/modules/avoindata-site/ckeditor5/css")
    ], done)
  }
 
@@ -187,7 +187,7 @@ const toolbarIcons = (done) => {
     imagemin([
       svgo()
     ]),
-    gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/icons"),
+    gulp.dest("../drupal/modules/avoindata-site/ckeditor5/icons"),
   ], done)
 }
 
@@ -196,7 +196,7 @@ const toolbarIconStyles = (done) => {
   pump([
     gulp.src('src/toolbar-icons/toolbar-icons.css'),
     base64("/../../src/toolbar-icons/"),
-    gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/css"),
+    gulp.dest("../drupal/modules/avoindata-site/ckeditor5/css"),
   ], done)
 }
 

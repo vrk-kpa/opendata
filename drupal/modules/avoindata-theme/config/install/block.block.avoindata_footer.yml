@@ -2,6 +2,7 @@ langcode: fi
 status: true
 dependencies:
   module:
+    - avoindata_site
     - system
   theme:
     - avoindata
@@ -14,5 +15,5 @@ plugin: avoindata_footer
 settings:
   id: avoindata_footer
   label: 'Avoindata Footer'
-  provider: avoindata_footer
+  provider: avoindata_site
   label_display: '0'

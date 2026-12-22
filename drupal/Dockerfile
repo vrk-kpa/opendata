@@ -89,19 +89,24 @@ ENV MOD_DIR=${WEB_DIR}/modules
 
 # copy custom modules
 RUN mkdir -p ${MOD_DIR} && mkdir -p ${WEB_DIR}/frontend
-COPY modules/avoindata-header               ${MOD_DIR}/avoindata-header/
-COPY modules/avoindata-servicemessage       ${MOD_DIR}/avoindata-servicemessage/
-COPY modules/avoindata-hero                 ${MOD_DIR}/avoindata-hero/
-COPY modules/avoindata-categories           ${MOD_DIR}/avoindata-categories/
-COPY modules/avoindata-explore              ${MOD_DIR}/avoindata-explore/
-COPY modules/avoindata-newsfeed             ${MOD_DIR}/avoindata-newsfeed/
-COPY modules/avoindata-footer               ${MOD_DIR}/avoindata-footer/
-COPY modules/avoindata-articles             ${MOD_DIR}/avoindata-articles/
-COPY modules/avoindata-events               ${MOD_DIR}/avoindata-events/
-COPY modules/avoindata-guide                ${MOD_DIR}/avoindata-guide/
-COPY modules/avoindata-user                 ${MOD_DIR}/avoindata-user/
-COPY modules/avoindata-theme                ${MOD_DIR}/avoindata-theme/
-COPY modules/avoindata-ckeditor5-plugins    ${MOD_DIR}/avoindata-ckeditor5-plugins/
+COPY modules/avoindata-site                ${MOD_DIR}/avoindata-site/
+COPY modules/avoindata-theme               ${MOD_DIR}/avoindata-theme/
+
+# Legacy modules replaced by avoindata-site. They are only shipped so that
+# init_drupal.sh can uninstall them properly from existing sites.
+# TODO: remove these once all environments have been upgraded.
+COPY modules/avoindata-header             ${MOD_DIR}/avoindata-header/
+COPY modules/avoindata-servicemessage     ${MOD_DIR}/avoindata-servicemessage/
+COPY modules/avoindata-hero               ${MOD_DIR}/avoindata-hero/
+COPY modules/avoindata-categories         ${MOD_DIR}/avoindata-categories/
+COPY modules/avoindata-newsfeed           ${MOD_DIR}/avoindata-newsfeed/
+COPY modules/avoindata-explore            ${MOD_DIR}/avoindata-explore/
+COPY modules/avoindata-footer             ${MOD_DIR}/avoindata-footer/
+COPY modules/avoindata-articles           ${MOD_DIR}/avoindata-articles/
+COPY modules/avoindata-events             ${MOD_DIR}/avoindata-events/
+COPY modules/avoindata-guide              ${MOD_DIR}/avoindata-guide/
+COPY modules/avoindata-user               ${MOD_DIR}/avoindata-user/
+COPY modules/avoindata-ckeditor5-plugins  ${MOD_DIR}/avoindata-ckeditor5-plugins/
 
 
 #
