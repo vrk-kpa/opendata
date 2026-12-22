@@ -499,7 +499,11 @@ class YTPDatasetForm(plugins.SingletonPlugin, toolkit.DefaultDatasetForm, YtpMai
                 pkg_dict['producer_type'] = org['producer_type']
 
         if pkg_dict.get('highvalue_category'):
-            pkg_dict['vocab_highvalue_category'] = json.loads(pkg_dict.get('highvalue_category'))
+            if isinstance(pkg_dict['highvalue_category'], str):
+                pkg_dict['vocab_highvalue_category'] = json.loads(pkg_dict.get('highvalue_category'))
+            else:
+                pkg_dict['vocab_highvalue_category'] = pkg_dict['highvalue_category']
+                pkg_dict['highvalue_category'] = json.dumps(pkg_dict['highvalue_category'])
 
         # Transform translated json dicts into strings
         for key, value in pkg_dict.items():
