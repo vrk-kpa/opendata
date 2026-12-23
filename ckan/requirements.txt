@@ -6,6 +6,6 @@ ndg-httpsclient
 pyasn1
 polib
 botocore
-numpy < 2
+numpy < 3
 boto
 boto3
