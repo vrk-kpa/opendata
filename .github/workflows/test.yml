@@ -358,7 +358,7 @@ jobs:
           file: ./cypress/Dockerfile
           push: false
           cache-from: type=gha
-          cache-to: type=gha,mode=max
+          cache-to: type=gha,mode=max,ignore-error=true
           tags: cypress/test:latest
           load: true
         env:
