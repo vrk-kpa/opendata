@@ -5,7 +5,7 @@
   "repository": "https://github.com/vrk-kpa/opendata/",
   "type": "module",
   "devDependencies": {
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.1",
     "del": "^9.0.1",
     "extend": "^3.0.2",
     "glob-watcher": "^6.0.0",
