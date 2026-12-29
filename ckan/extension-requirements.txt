@@ -13,7 +13,7 @@ progressbar2==3.53.3
 apache-libcloud==3.8.0
 
 # From extensions ckanext-cloudstorage
-ckanapi>=1.0,<5
+ckanapi>=4.11,<5
 
 # From extensions ckanext-cloudstorage, ckanext-dcat, ckanext-fluent, ckanext-report
 six
