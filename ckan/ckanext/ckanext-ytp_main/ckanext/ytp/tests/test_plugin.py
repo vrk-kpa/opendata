@@ -6,6 +6,7 @@ from ckan.tests.helpers import call_action
 from ckan.plugins import toolkit
 from ckan import model
 from ckan.lib.helpers import url_for
+from ckanext.dcat.processors import RDFParser
 
 from .utils import minimal_dataset_with_one_resource_fields
 from .factories import OpendataOrganization
@@ -495,14 +496,13 @@ class TestSchema:
         content = call_action('dcat_catalog_show', _format='xml')
 
         # Parse the contents to check it's an actual serialization
-        from ckanext.dcat.processors import RDFParser
         p = RDFParser()
         p.parse(content, _format='xml')
         dcat_datasets = [d for d in p.datasets()]
         assert len(dcat_datasets) == 2
 
         opendata_content = call_action('dcat_catalog_show', _format='xml', fq='collection_type:"Open Data"')
-        opendata_parser= RDFParser()
+        opendata_parser = RDFParser()
         opendata_parser.parse(opendata_content, _format='xml')
         opendata_datasets = [d for d in opendata_parser.datasets()]
         assert len(opendata_datasets) == 1
@@ -512,13 +512,47 @@ class TestSchema:
 
         interoperability_content = call_action('dcat_catalog_show', _format='xml',
         fq='collection_type:"Interoperability Tools"')
-        interoperability_parser= RDFParser()
+        interoperability_parser = RDFParser()
         interoperability_parser.parse(interoperability_content, _format='xml')
         interoperability_datasets = [d for d in interoperability_parser.datasets()]
         assert len(interoperability_datasets) == 1
 
         interoperability_result = interoperability_datasets[0]
         assert interoperability_result['title'] == interoperability_dataset['title']
+
+    @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index', 'with_request_context')
+    def test_dcat_highvalue_categories(self) -> None:
+        # FIXME:
+        # To make this test pass, two conditions must be met
+        # 1) Activate opendata DCAT-AP profile in test.ini with `ckanext.dcat.rdf.profiles = avoindata_dcat_ap`
+        #    This breaks the above `test_dcat_catalog_filtering_with_collection_type` test, because of 2
+        # 2) Implement `parse_dataset` in ckanext.ytp.dcat.AvoindataDCATAPProfile so it populates the
+        #    result dict with all the field values, including `highvalue_category` list
+        #
+        # Note: existing implementations like in EuropeanDCATAP2Profile cannot be used directly, since they
+        # do not parse our additional fields
+        org = OpendataOrganization()
+        dataset_0_dict = create_minimal_dataset()
+        dataset_0_dict.update(name='dataset_0', owner_org=org['name'], highvalue=False, highvalue_category=[])
+        dataset_0 = Dataset(**dataset_0_dict)
+        dataset_1_dict = create_minimal_dataset()
+        dataset_1_dict.update(name='dataset_1', owner_org=org['name'], highvalue=True, highvalue_category=['meteorological'])
+        dataset_1 = Dataset(**dataset_1_dict)
+        dataset_2_dict = create_minimal_dataset()
+        dataset_2_dict.update(name='dataset_2', owner_org=org['name'],
+                               highvalue=True, highvalue_category=['statistics', 'mobility'])
+        dataset_2 = Dataset(**dataset_2_dict)
+
+        def get_highvalue_categories(dataset_id: str) -> list[str] | None:
+            content = call_action('dcat_dataset_show', id=dataset_id, _format='xml')
+            p = RDFParser()
+            p.parse(content, _format='xml')
+            return next(p.datasets()).get('highvalue_category')
+
+        assert get_highvalue_categories(dataset_0['id']) is None
+        assert get_highvalue_categories(dataset_1['id']) == ['http://data.europa.eu/bna/c_164e0bf5']
+        assert get_highvalue_categories(dataset_2['id']) == ['http://data.europa.eu/bna/c_e1da4e07',
+                                                             'http://data.europa.eu/bna/c_b79e35eb']
 
     @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index')
     def test_indexing_with_stored_dataset(self):
