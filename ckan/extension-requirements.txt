@@ -19,7 +19,7 @@ ckanapi>=1.0,<5
 six
 
 # From extensions ckanext-dcat
-rdflib==6.1.1
+rdflib==7.6.0
 
 # From extensions ckanext-dcat
 geomet>=0.2.0
