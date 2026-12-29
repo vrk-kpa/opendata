@@ -1,0 +1,13 @@
+name: Avoindata Site
+type: module
+description: Avoindata.fi site functionality - header, hero, footer, blocks, articles, guide, user validation and CKEditor 5 plugins.
+package: Custom
+core_version_requirement: ^11.1
+dependencies:
+  - drupal:ckeditor5
+  - drupal:language
+  - drupal:menu_ui
+  - drupal:node
+  - drupal:path_alias
+  - drupal:taxonomy
+  - drupal:datetime
