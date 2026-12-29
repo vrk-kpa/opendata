@@ -23,7 +23,6 @@
         "drupal/ckeditor5_dev": "^2",
         "drupal/coder": "^8.2",
         "drupal/core-composer-scaffold": "^11",
-        "drupal/core-project-message": "^11",
         "drupal/core-recommended": "^11",
         "drupal/ctools": "^4.1",
         "drupal/domain_registration": "^1.8",
@@ -66,7 +65,6 @@
             "dealerdirect/phpcodesniffer-composer-installer": true,
             "drupal/console-extend-plugin": true,
             "drupal/core-composer-scaffold": true,
-            "drupal/core-project-message": true,
             "php-http/discovery": true,
             "phpstan/extension-installer": true,
             "symfony/runtime": true,
@@ -115,21 +113,6 @@
             "include-keys": [
                 "homepage",
                 "support"
-            ],
-            "post-create-project-cmd-message": [
-                "<bg=blue;fg=white>                                                         </>",
-                "<bg=blue;fg=white>  Congratulations, you’ve installed the Drupal codebase  </>",
-                "<bg=blue;fg=white>  from the drupal/recommended-project template!          </>",
-                "<bg=blue;fg=white>                                                         </>",
-                "",
-                "<bg=yellow;fg=black>Next steps</>:",
-                "  * Install the site: https://www.drupal.org/docs/8/install",
-                "  * Read the user guide: https://www.drupal.org/docs/user_guide/en/index.html",
-                "  * Get support: https://www.drupal.org/support",
-                "  * Get involved with the Drupal community:",
-                "      https://www.drupal.org/getting-involved",
-                "  * Remove the plugin that prints this message:",
-                "      composer remove drupal/core-project-message"
             ]
         }
     },
