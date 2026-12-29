@@ -23,7 +23,7 @@
         "drupal/ckeditor5_dev": "^2",
         "drupal/coder": "^8.2",
         "drupal/core-composer-scaffold": "^11",
-        "drupal/core-project-message": "^11",
+        "drupal/core-project-message": "^12",
         "drupal/core-recommended": "^11",
         "drupal/ctools": "^4.1",
         "drupal/domain_registration": "^1.8",
