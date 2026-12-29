@@ -99,6 +99,20 @@ class TestYtpDatasetPlugin():
         assert dataset['highvalue_category'] == ["geospatial", "mobility", "earth-observation-and-environment"]
 
 
+    def test_dataset_indexing_with_multiple_highvalue_categories(self):
+        dataset_fields = minimal_dataset_with_one_resource_fields(Sysadmin())
+        dataset_fields['highvalue'] = True
+        dataset_fields['highvalue_category'] = ["geospatial", "mobility", "earth-observation-and-environment"]
+        d = Dataset(**dataset_fields)
+
+        try:
+            from ckan.lib.search import index_for, SearchIndexError
+            package_index = index_for(model.Package)
+            package_index.index_package(d)
+        except SearchIndexError:
+            pytest.fail("Indexing failed with highvalue categories")
+
+
     def test_highvalue_category_is_required_when_highvalue_is_true(self):
         dataset_fields = minimal_dataset_with_one_resource_fields(Sysadmin())
         dataset_fields['highvalue'] = True
@@ -506,6 +520,17 @@ class TestSchema:
         interoperability_result = interoperability_datasets[0]
         assert interoperability_result['title'] == interoperability_dataset['title']
 
+    @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index')
+    def test_indexing_with_stored_dataset(self):
+        opendata_dict = create_minimal_dataset()
+        opendata_dataset = Dataset(**opendata_dict)
+
+        try:
+            from ckan.lib.search import index_for, SearchIndexError
+            package_index = index_for(model.Package)
+            package_index.index_package(opendata_dataset)
+        except SearchIndexError:
+            pytest.fail("Indexing failed")
 
 class TestActions:
     @pytest.mark.usefixtures('with_plugins', 'clean_db', 'clean_index')

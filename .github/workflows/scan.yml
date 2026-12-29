@@ -40,8 +40,6 @@ jobs:
           context: ./docker/sast-scanner-meta
           file: ./docker/sast-scanner-meta/Dockerfile
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
           tags: ${{ env.REPOSITORY }}/sast-scanner-meta:latest
           load: true
         env:

@@ -1,0 +1,41 @@
+avoindata_site.articles:
+  path: '/articles'
+  defaults:
+    _controller: '\Drupal\avoindata_site\Controller\ArticlesController::articles'
+    _title: 'News and articles'
+  requirements:
+    _permission: 'access content'
+
+avoindata_site.footer:
+  path: '/api/footer'
+  defaults:
+    _controller: '\Drupal\avoindata_site\Controller\FooterController::footer'
+    _title: 'Footer'
+  requirements:
+    _permission: 'access content'
+
+avoindata_site.header:
+  path: '/api/header'
+  defaults:
+    _controller: '\Drupal\avoindata_site\Controller\HeaderController::header'
+    _title: 'Header'
+  requirements:
+    _permission: 'access content'
+
+avoindata_site.ckanprofile:
+  path: '/profile'
+  defaults:
+    _controller: '\Drupal\avoindata_site\Controller\HeaderController::ckanprofile'
+    _title: 'Profile'
+  requirements:
+    _permission: 'access content'
+    _role: 'authenticated'
+
+avoindata_site.statistics:
+  path: '/statistics'
+  defaults:
+    _controller: '\Drupal\avoindata_site\Controller\HeaderController::ckanstatistics'
+    _title: 'Statistics'
+  requirements:
+    _permission: 'access content'
+    _role: 'authenticated'

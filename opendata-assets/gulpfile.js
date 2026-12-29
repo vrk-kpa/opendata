@@ -3,7 +3,7 @@ import {deleteAsync} from 'del';
 import pump from "pump";
 import base64 from "gulp-base64-inline";
 import concat from "gulp-concat";
-import imagemin from "gulp-imagemin";
+import imagemin, {mozjpeg, optipng, svgo} from "gulp-imagemin";
 import imageminJpegoptim from "imagemin-jpegoptim";
 import sourcemaps from "gulp-sourcemaps";
 import prefixer from "gulp-autoprefixer";
@@ -16,7 +16,6 @@ const sass = gulpSass(dartSass);
 import template from "gulp-template";
 import npmDist from "gulp-npm-dist";
 import rename from "gulp-rename";
-import gulpStylelint from "@ronilaukkarinen/gulp-stylelint";
 
 const timestamp = new Date().getTime();
 
@@ -33,7 +32,7 @@ const paths = {
     fonts: "src/fonts/**/*",
     fontsCss: "src/scss/fonts.scss",
     scripts: "src/scripts/**/*",
-    drupal_avoindata_header: "../drupal/modules/avoindata-header/src/js/avoindata_header.js",
+    drupal_avoindata_header: "../drupal/modules/avoindata-site/js/avoindata_header.js",
     bootstrap_styles: "./node_modules/bootstrap/scss/",
     bootstrap_scripts: "./node_modules/bootstrap/js/dist/*",
   },
@@ -84,15 +83,20 @@ const images = (done) => {
   pump([
     gulp.src(paths.src.images, {encoding: false}),
     imagemin([
-      imagemin.mozjpeg(),
-      imagemin.optipng(),
+      mozjpeg(),
+      optipng(),
       imageminJpegoptim({
         max: 90
       }),
-      imagemin.svgo({
+      svgo({
         plugins: [
-          {removeViewBox: true},
-          {cleanupIDs: false}
+          {
+            name: 'removeViewBox',
+            active: true
+          },
+          {
+            name: 'cleanupIDs',
+            active: false}
         ]
       })
     ]),
@@ -172,7 +176,7 @@ const drupal =  (done) => {
      }),
      template({timestamp: timestamp}),
      concat("styles.css"),
-     gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/css")
+     gulp.dest("../drupal/modules/avoindata-site/ckeditor5/css")
    ], done)
  }
 
@@ -181,9 +185,9 @@ const toolbarIcons = (done) => {
   pump([
     gulp.src('src/toolbar-icons/*.svg'),
     imagemin([
-      imagemin.svgo()
+      svgo()
     ]),
-    gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/icons"),
+    gulp.dest("../drupal/modules/avoindata-site/ckeditor5/icons"),
   ], done)
 }
 
@@ -192,7 +196,7 @@ const toolbarIconStyles = (done) => {
   pump([
     gulp.src('src/toolbar-icons/toolbar-icons.css'),
     base64("/../../src/toolbar-icons/"),
-    gulp.dest("../drupal/modules/avoindata-ckeditor5-plugins/css"),
+    gulp.dest("../drupal/modules/avoindata-site/ckeditor5/css"),
   ], done)
 }
 
@@ -287,16 +291,3 @@ const build = gulp.series(clean, copyFontawesomeScss, gulp.parallel(
 ))
 
 export default build;
-
-
-export const lint = (done) => {
-  pump([
-    gulp.src(paths.src.scss + '/**/*.scss'),
-    gulpStylelint({
-      failAfterError: true,
-      reporters: [
-        {formatter: 'string', console: true}
-      ]
-    })
-  ], done)
-}

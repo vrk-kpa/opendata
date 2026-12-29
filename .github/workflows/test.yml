@@ -31,6 +31,9 @@ on:
       environment:
         description: "Changes in docker environment"
         value: ${{ jobs.detect-changes.outputs.environment }}
+      tests:
+        description: "Changes in tests"
+        value: ${{ jobs.detect-changes.outputs.tests }}
 
 
 env:
@@ -145,8 +148,6 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
           outputs: type=docker,dest=/tmp/${{ matrix.name }}.tar
           tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}/${{ matrix.name }}:latest
         env:
@@ -173,7 +174,8 @@ jobs:
             (needs.detect-changes.outputs.datapusher == 'true') ||
             (needs.detect-changes.outputs.assets == 'true') ||
             (needs.detect-changes.outputs.postgres == 'true') ||
-            (needs.detect-changes.outputs.environment == 'true')
+            (needs.detect-changes.outputs.environment == 'true') ||
+            (needs.detect-changes.outputs.tests == 'true')
       }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -226,7 +228,7 @@ jobs:
 
           module.exports = defineConfig({
             projectId: 'ssb2ut',
-            env: {
+            expose: {
               resetDB: true,
               cloudStorageEnabled: true
             },
@@ -353,8 +355,6 @@ jobs:
           context: ./cypress
           file: ./cypress/Dockerfile
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
           tags: cypress/test:latest
           load: true
         env:

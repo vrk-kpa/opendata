@@ -12,6 +12,8 @@ registries:
 updates:
 - package-ecosystem: "pip"
   directory: "/ckan/"
+  exclude-paths:
+    - "/ckan/extension-requirements.txt"
   cooldown:
     default-days: 7
   schedule:
@@ -24,42 +26,42 @@ updates:
 - package-ecosystem: "docker"
   directory: "/ckan/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/solr/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/nginx/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/postgres/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/docker/datapusher-plus/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
 - package-ecosystem: "docker"
   directory: "/drupal/"
   cooldown:
-    default-days: 7
+    default-days: 0
   schedule:
     interval: "monthly"
 
@@ -80,7 +82,7 @@ updates:
 - package-ecosystem: "npm"
   directories:
     - "/opendata-assets/"
-    - "/drupal/modules/avoindata-ckeditor5-plugins"
+    - "/drupal/modules/avoindata-site/ckeditor5"
   cooldown:
     default-days: 7
   schedule:
@@ -150,6 +152,3 @@ multi-ecosystem-groups:
   cypress:
     schedule:
       interval: "weekly"
-  ckan:
-    schedule:
-      interval: "daily"

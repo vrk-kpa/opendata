@@ -143,6 +143,7 @@ services:
       context: ../drupal
       target: drupal_development
     volumes:
+      - ../drupal/modules/avoindata-site/:/opt/drupal/web/modules/avoindata-site
       - ../drupal/modules/avoindata-header/:/opt/drupal/web/modules/avoindata-header
       - ../drupal/modules/avoindata-servicemessage/:/opt/drupal/web/modules/avoindata-servicemessage
       - ../drupal/modules/avoindata-hero/:/opt/drupal/web/modules/avoindata-hero
