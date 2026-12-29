@@ -148,8 +148,6 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
           outputs: type=docker,dest=/tmp/${{ matrix.name }}.tar
           tags: ${{ env.REGISTRY }}/${{ env.REPOSITORY }}/${{ matrix.name }}:latest
         env:
@@ -357,8 +355,6 @@ jobs:
           context: ./cypress
           file: ./cypress/Dockerfile
           push: false
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
           tags: cypress/test:latest
           load: true
         env:
