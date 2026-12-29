@@ -111,7 +111,7 @@ const ckan = (done) => {
   pump([
     gulp.src(paths.src.ckan + "/*.scss"),
     sourcemaps.init(),
-    sass({ paths: [paths.src.ckan], includePaths: ["node_modules", paths.src.bootstrap_styles] }),
+    sass({ paths: [paths.src.ckan], loadPaths: ["node_modules", paths.src.bootstrap_styles] }),
     prefixer(),
     cleancss({ keepBreaks: false }),
     concat("ckan.css"),
@@ -124,7 +124,7 @@ const openapiView = (done) => {
   pump([
     gulp.src(paths.src.scss + "/openapi_view.scss"),
     sourcemaps.init(),
-    sass({includePaths: ["node_modules", paths.src.bootstrap_styles]}),
+    sass({loadPaths: ["node_modules", paths.src.bootstrap_styles]}),
     prefixer(),
     cleancss({ keepBreaks: false }),
     concat("openapi_view.css"),
@@ -138,7 +138,7 @@ const drupal =  (done) => {
   pump([
     gulp.src(paths.src.drupal),
     sourcemaps.init(),
-    sass({ paths: [paths.src.drupal], includePaths: ["node_modules", paths.src.bootstrap_styles]}),
+    sass({ paths: [paths.src.drupal], loadPaths: ["node_modules", paths.src.bootstrap_styles]}),
     prefixer(),
     template({ timestamp: timestamp }),
     cleancss({ keepBreaks: false }),
@@ -151,7 +151,7 @@ const drupal =  (done) => {
  const drupal_copy_custom_ckeditor_styles_to_plugin = (done) => {
    pump([
      gulp.src(paths.src.drupal_ckeditor5_plugins),
-     sass({paths: paths.src.drupal_ckeditor5_plugins, includePaths: ["node_modules", paths.src.bootstrap_styles]}),
+     sass({paths: paths.src.drupal_ckeditor5_plugins, loadPaths: ["node_modules", paths.src.bootstrap_styles]}),
      cleancss({
        format: {
          semicolonAfterLastProperty: true,
@@ -266,7 +266,7 @@ const bootstrap_scripts = (done) => {
 const bootstrap_styles = (done) => {
   pump([
     gulp.src(paths.src.scss + "/bootstrap_build.scss"),
-    sass({ includePaths: ["node_modules", paths.src.bootstrap_styles] }),
+    sass({ loadPaths: ["node_modules", paths.src.bootstrap_styles] }),
     concat("bootstrap.css"),
     gulp.dest(paths.src.vendor + "/bootstrap/dist/css"),
     cleancss({ keepBreaks: false }),
