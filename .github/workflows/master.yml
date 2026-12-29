@@ -115,7 +115,6 @@ jobs:
           context: ${{ matrix.context }}
           file: ${{ matrix.dockerfile }}
           push: true
-
           provenance: false
           tags: |
             ${{ steps.login.outputs.registry }}/opendata/${{ matrix.name }}:${{ github.sha }}
