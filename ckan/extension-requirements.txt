@@ -4,7 +4,7 @@
 pyyaml
 
 # From extensions ckanext-archiver, ckanext-qa
-progressbar2==3.53.3
+progressbar2==4.7.1
 
 # From extensions ckanext-archiver
 # Not outputting editable install of dependency -e git+https://github.com/ckan/ckanext-report.git@master#egg=ckanext-report
