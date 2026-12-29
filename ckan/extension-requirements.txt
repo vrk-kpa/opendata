@@ -28,7 +28,7 @@ geomet>=0.2.0
 ckantoolkit>=0.0.7
 
 # From extensions ckanext-dcat, ckanext-report
-future>=0.18.2
+future>=1.0.0
 
 # From extensions ckanext-dcat
 SPARQLWrapper
