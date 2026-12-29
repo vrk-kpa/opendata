@@ -32,6 +32,14 @@ namespaces = {
     'geodcat': GEODCAT,
 }
 
+HVD_URL_MAP = {
+    'meteorological': "http://data.europa.eu/bna/c_164e0bf5",
+    'companies-and-company-ownership': "http://data.europa.eu/bna/c_a9135398",
+    'geospatial': "http://data.europa.eu/bna/c_ac64a52d",
+    'mobility': "http://data.europa.eu/bna/c_b79e35eb",
+    'earth-observation-and-environment': "http://data.europa.eu/bna/c_dd313021",
+    'statistics': "http://data.europa.eu/bna/c_e1da4e07"
+}
 
 def as_dict(value):
     if isinstance(value, dict):
@@ -306,6 +314,22 @@ class AvoindataDCATAPProfile(RDFProfile):
             resource_term = DCAT.endpointDescription
         else:
             resource_term = DCAT.distribution
+
+        # High value category
+        if h.asbool(dataset_dict.get('highvalue', False)):
+            hvd_key_list = dataset_dict.get('highvalue_category', [])
+
+            if isinstance(hvd_key_list, list):
+                for hvd_key in hvd_key_list:
+                    hvd_uri = HVD_URL_MAP.get(hvd_key)
+                    if hvd_uri is not None:
+                        g.add((dataset_ref, DCAT.hvdCategory, URIRef(hvd_uri)))
+                    else:
+                        log.warning("Dataset %s highvalue category %s has no assigned URI",
+                                    dataset_dict.get('name'), hvd_key)
+            else:
+                log.warning("Dataset %s field highvalue_categories is not a JSON list",
+                            dataset_dict.get('name'))
 
         # dcat:distribution / dcat:endpointDescription
         for resource_dict in dataset_dict.get('resources', []):
@@ -620,7 +644,7 @@ class AvoindataDCATAPProfile(RDFProfile):
     def graph_from_catalog(self, catalog_dict, catalog_ref):
         # Fetch organization list for graph_from_dataset to use
 
-        context = {'user': p.c.user}
+        context = {'user': p.c.user if 'user' in p.c else None}
         thread_local.organization_list = \
             p.get_action('organization_list')(context, {"all_fields": True, "include_extras": True,
                                                         "include_dataset_count": False})
