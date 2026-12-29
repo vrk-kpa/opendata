@@ -44,12 +44,16 @@ RUN \
     libffi-dev \
     libxml2-dev \
     libxslt-dev
-COPY ckan-requirements.txt .
+COPY ckan-requirements.txt extension-requirements.txt ${WORKDIR}
+
 RUN \
   # Create the src and pip cache directory
   mkdir -p ${SRC_DIR} && \
   # Fetch and build CKAN and requirements
-  pip wheel --wheel-dir=/wheels -r ckan-requirements.txt
+  pip wheel --wheel-dir=/wheels -r ckan-requirements.txt  && \
+  # Fetch and build CKAN extension requirements \
+  pip wheel --wheel-dir=/wheels -r extension-requirements.txt
+
 
 
 #
@@ -77,7 +81,7 @@ RUN \
 COPY --from=base_ckan_build /wheels /srv/app/wheels
 
 # Copy configuration
-COPY ckan-requirements.txt .
+COPY ckan-requirements.txt extension-requirements.txt ${WORKDIR}
 COPY setup/app ${APP_DIR}
 
 RUN \
@@ -86,6 +90,7 @@ RUN \
   mkdir -p ${DATA_DIR} && \
   # Install CKAN and requirements
   uv pip install --system --find-links=/srv/app/wheels -r ckan-requirements.txt && \
+  uv pip install --system --find-links=/srv/app/wheels -r extension-requirements.txt && \
   # Configure environment
   addgroup -g 92 ckan && \
   adduser -u 92 -h ${APP_DIR} -H -D -G ckan ckan && \
@@ -239,31 +244,6 @@ ENTRYPOINT ["/srv/app/scripts/entrypoint_ckan.sh"]
 # Production image
 #
 FROM ckan_build AS production
-
-# Install extension requirements (order in ascending probability of changes)
-# This is done separately so a change in extension code does not reinstall requirements when building images
-COPY ckanext/ckanext-forcetranslation/requirements.txt ${EXT_DIR}/ckanext-forcetranslation/requirements.txt
-COPY ckanext/ckanext-archiver/requirements.txt ${EXT_DIR}/ckanext-archiver/requirements.txt
-COPY ckanext/ckanext-dcat/requirements.txt ${EXT_DIR}/ckanext-dcat/requirements.txt
-COPY ckanext/ckanext-drupal8/requirements.txt ${EXT_DIR}/ckanext-drupal8/requirements.txt
-COPY ckanext/ckanext-hierarchy/requirements.txt ${EXT_DIR}/ckanext-hierarchy/requirements.txt
-COPY ckanext/ckanext-spatial/requirements.txt ${EXT_DIR}/ckanext-spatial/requirements.txt
-COPY ckanext/ckanext-statistics/requirements.txt ${EXT_DIR}/ckanext-statistics/requirements.txt
-COPY ckanext/ckanext-matomo/requirements.txt ${EXT_DIR}/ckanext-matomo/requirements.txt
-COPY ckanext/ckanext-fluent/requirements.txt ${EXT_DIR}/ckanext-fluent/requirements.txt
-COPY ckanext/ckanext-qa/requirements.txt ${EXT_DIR}/ckanext-qa/requirements.txt
-COPY ckanext/ckanext-showcase/requirements.txt ${EXT_DIR}/ckanext-showcase/requirements.txt
-COPY ckanext/ckanext-report/requirements.txt ${EXT_DIR}/ckanext-report/requirements.txt
-COPY ckanext/ckanext-sixodp_showcase/requirements.txt ${EXT_DIR}/ckanext-sixodp_showcase/requirements.txt
-COPY ckanext/ckanext-sixodp_showcasesubmit/requirements.txt ${EXT_DIR}/ckanext-sixodp_showcasesubmit/requirements.txt
-COPY ckanext/ckanext-ytp_tasks/requirements.txt ${EXT_DIR}/ckanext-ytp_tasks/requirements.txt
-COPY ckanext/ckanext-harvest/requirements.txt ${EXT_DIR}/ckanext-harvest/requirements.txt
-COPY ckanext/ckanext-cloudstorage/requirements.txt ${EXT_DIR}/ckanext-cloudstorage/requirements.txt
-COPY ckanext/ckanext-organizationapproval/requirements.txt ${EXT_DIR}/ckanext-organizationapproval/requirements.txt
-COPY ckanext/ckanext-advancedsearch/requirements.txt ${EXT_DIR}/ckanext-advancedsearch/requirements.txt
-COPY ckanext/ckanext-apis/requirements.txt ${EXT_DIR}/ckanext-apis/requirements.txt
-COPY ckanext/ckanext-ytp_main/requirements.txt ${EXT_DIR}/ckanext-ytp_main/requirements.txt
-RUN ${SCRIPT_DIR}/install_extension_requirements.sh
 
 # copy extension code
 COPY ckanext/ ${EXT_DIR}/
