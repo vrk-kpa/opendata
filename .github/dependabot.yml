@@ -12,6 +12,8 @@ registries:
 updates:
 - package-ecosystem: "pip"
   directory: "/ckan/"
+  exclude-paths:
+    - "/ckan/extension-requirements.txt"
   cooldown:
     default-days: 7
   schedule:
