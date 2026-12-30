@@ -21,7 +21,6 @@ pip install -e ${EXT_DIR}/ckanext-drupal8 \
     -e ${EXT_DIR}/ckanext-sixodp_showcasesubmit \
     -e ${EXT_DIR}/ckanext-geoview \
     -e ${EXT_DIR}/ckanext-pdfview \
-    -e ${EXT_DIR}/ckanext-reminder \
     -e ${EXT_DIR}/ckanext-organizationapproval \
     -e ${EXT_DIR}/ckanext-advancedsearch \
     -e ${EXT_DIR}/ckanext-forcetranslation \

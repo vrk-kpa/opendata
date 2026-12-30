@@ -4,7 +4,6 @@ extend-exclude = [
   "ckanext-fluent",
   "ckanext-sitesearch",
   "ckanext-scheming",
-  "ckanext-ytp_comments",
   "ckanext-showcase"
 ]
 

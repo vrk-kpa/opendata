@@ -41,9 +41,6 @@
 [submodule "modules/ckanext-drupal8"]
 	path = ckan/ckanext/ckanext-drupal8
 	url = https://github.com/vrk-kpa/ckanext-drupal8.git
-[submodule "modules/ckanext-reminder"]
-	path = ckan/ckanext/ckanext-reminder
-	url = https://github.com/vrk-kpa/ckanext-reminder.git
 [submodule "modules/ckanext-sixodp_showcasesubmit"]
 	path = ckan/ckanext/ckanext-sixodp_showcasesubmit
 	url = https://github.com/vrk-kpa/ckanext-sixodp_showcasesubmit.git
