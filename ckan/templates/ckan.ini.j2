@@ -188,19 +188,6 @@ ckanext.dcat.sparql.password = {{ environ('FUSEKI_ADMIN_PASS') }}
 
 ckanext.geoview.ol_viewer.formats = wms wfs geojson
 
-# The email links for reminders will be prefixed with this site url
-ckanext.reminder.site_url = {{ environ('SITE_PROTOCOL') }}://{{ environ('DOMAIN_NAME') }}/data
-
-# This configuration can be overwritten in the admin configuration UI
-# Default address for sending the reminders
-ckanext.reminder.email = <YOUR_EMAIL_ADDRESS>
-
-#The field that is checked for the expiry date for reminders
-ckanext.reminder.date_field = valid_till
-
-#Fields for recipients name and email
-ckanext.reminder.recipient_name = maintainer
-ckanext.reminder.email_field = maintainer_email
 
 {% if environ('CKAN_CLOUDSTORAGE_ENABLED') == 'true' %}
 ckanext.cloudstorage.driver = {{ environ('CKAN_CLOUDSTORAGE_DRIVER') }}

@@ -15,7 +15,6 @@ ckanext_db_upgrade() {
 }
 
 ckanext_db_upgrade ckanext-ytp_spatial
-ckanext_db_upgrade ckanext-ytp_reminder
 ckanext_db_upgrade apis
 ckanext_db_upgrade harvest
 ckanext_db_upgrade sixodp-showcase  # contains showcase migrations
@@ -24,4 +23,3 @@ ckanext_db_upgrade matomo
 ckanext_db_upgrade report
 ckanext_db_upgrade archiver
 ckanext_db_upgrade cloudstorage
-ckanext_db_upgrade reminder
