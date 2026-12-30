@@ -152,27 +152,6 @@ echo "uninstall modules.."
 [[ "$MODULE_INFO" == *"menu_item_role_access"* ]] && drush pm:uninstall -y menu_item_role_access
 [[ "$MODULE_INFO" == *"contact"* ]]                       && drush pm:uninstall -y contact
 
-# Migrate the former per-feature custom modules to avoindata_site. Their code
-# is still shipped so they can be uninstalled normally; this must happen before
-# avoindata_site is enabled because they define the same plugins and routes.
-# Config that depends on them (e.g. the header, login and search blocks) is
-# removed with them and re-imported from the theme and avoindata_site below.
-# TODO: remove this block, and the legacy modules from the Dockerfile and the
-# docker compose files, once all environments have been upgraded.
-LEGACY_MODULES="avoindata_header avoindata_servicemessage avoindata_hero avoindata_categories avoindata_explore avoindata_newsfeed avoindata_footer avoindata_articles avoindata_events avoindata_guide avoindata_user avoindata_ckeditor5_plugins"
-echo "uninstall legacy custom modules.."
-# The servicemessage content type is enforced by avoindata_servicemessage.
-# Detach it so that uninstalling the module doesn't delete the content type
-# together with its fields and nodes.
-if echo "$MODULE_INFO" | grep -qx "avoindata_servicemessage"; then
-  drush php-eval '$c = \Drupal::configFactory()->getEditable("node.type.avoindata_servicemessage"); if (!$c->isNew()) { $c->clear("dependencies.enforced")->save(); }'
-fi
-for legacy_module in ${LEGACY_MODULES}; do
-  if echo "$MODULE_INFO" | grep -qx "${legacy_module}"; then
-    drush pm:uninstall -y ${legacy_module}
-  fi
-done
-
 # enable modules
 echo "enable modules.."
 [[ "$MODULE_INFO" != *"twig_tweak"* ]]                    && drush pm:enable -y twig_tweak

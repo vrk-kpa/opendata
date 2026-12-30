@@ -1,4 +1,0 @@
-avoindata_header:
-  version: 1.x
-  js:
-    src/js/avoindata_header.js: {}

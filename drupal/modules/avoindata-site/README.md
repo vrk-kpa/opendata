@@ -41,17 +41,14 @@ Based on the [CKEditor 5 plugin starter template](https://git.drupalcode.org/pro
 
 ## Upgrading existing sites
 
-The former modules are still shipped in the image (see the `Legacy modules` section of
-`drupal/Dockerfile`) so that `init_drupal.sh` can uninstall them with `drush pm:uninstall`
-before enabling `avoindata_site`. They must never be enabled together with it.
+The former modules and their migration are no longer shipped. A site that still has any of
+them enabled must have them uninstalled before it is upgraded to an image containing this
+module, because their code is gone and they define the same plugins and routes. The last
+version that did this is the one whose `init_drupal.sh` contains the `LEGACY_MODULES`
+block, so upgrade through that version first.
 
-- Config that depends on the old modules (header, login, search and similar blocks) is deleted
-  by the uninstall and re-created by the theme and `config/optional` imports later in the script.
-- The `avoindata_servicemessage` content type had an enforced dependency on its module. The
-  script detaches it first so that the content type and its nodes survive the uninstall. The
-  theme config now enforces `avoindata_site` instead.
-- The install hook does not duplicate path aliases or the guide front page.
+The `avoindata_servicemessage` content type used to have an enforced dependency on its module.
+The theme config now enforces `avoindata_site` instead. Existing sites got it detached by the
+migration.
 
-Once every environment has been upgraded, remove the `avoindata-*` legacy directories, their
-Dockerfile `COPY` lines, their volume mounts in `docker/` and the `LEGACY_MODULES` block in
-`init_drupal.sh`.
+The install hook does not duplicate path aliases or the guide front page.
