@@ -24,4 +24,5 @@ flag_management:
       carryforward: true
       ignore:
         - ckan/**/translations.py
+        - ckan/**/tests/*.py
 

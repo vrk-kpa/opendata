@@ -3,7 +3,7 @@ status: true
 dependencies:
   enforced:
     module:
-      - avoindata_servicemessage
+      - avoindata_site
   module:
     - menu_ui
 third_party_settings: { }

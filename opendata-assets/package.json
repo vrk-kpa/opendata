@@ -5,8 +5,7 @@
   "repository": "https://github.com/vrk-kpa/opendata/",
   "type": "module",
   "devDependencies": {
-    "@ronilaukkarinen/gulp-stylelint": "^14.1.1",
-    "autoprefixer": "^10.6.2",
+    "autoprefixer": "^10.7.1",
     "del": "^9.0.1",
     "extend": "^3.0.2",
     "glob-watcher": "^6.0.0",
@@ -16,29 +15,29 @@
     "gulp-clean-css": "^4.3.0",
     "gulp-cli": "^3.1.0",
     "gulp-concat": "^2.6.1",
-    "gulp-imagemin": "^7.1.0",
+    "gulp-imagemin": "^9.2.0",
     "gulp-inline-css": "^4.0.0",
     "gulp-livereload": "~4.0.2",
     "gulp-npm-dist": "^1.0.4",
     "gulp-rename": "^2.1.0",
-    "gulp-sass": "^5.1.0",
+    "gulp-sass": "^6.0.1",
     "gulp-sourcemaps": "^3.0.0",
-    "gulp-template": "^5.0.0",
+    "gulp-template": "^6.1.0",
     "gulp-terser": "^2.1.0",
     "imagemin-jpegoptim": "^8.0.0",
     "pump": "^3.0.4",
     "sass": "^1.107.1",
-    "stylelint": "^15.10.3",
-    "stylelint-config-standard": "^34.0.0",
-    "stylelint-config-standard-scss": "^11.0.0",
-    "stylelint-scss": "^5.2.0"
+    "stylelint": "^18.2.0",
+    "stylelint-config-standard": "^41.1.0",
+    "stylelint-config-standard-scss": "^18.0.0",
+    "stylelint-scss": "^7.5.0"
   },
   "dependencies": {
     "@fortawesome/fontawesome-pro": "^5.15.4",
     "bootstrap": "^5.1.3",
     "bootstrap-table": "^1.28.0",
     "select2-bootstrap-css": "^1.4.6",
-    "suomifi-design-tokens": "^7.0.0"
+    "suomifi-design-tokens": "^7.1.0"
   },
   "optionalDependencies": {
     "fsevents": "2.3.3"

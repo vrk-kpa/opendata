@@ -8,7 +8,7 @@ FROM public.ecr.aws/docker/library/python:3.12.13-alpine3.23@sha256:601d3d3797e9
 
 ENV APP_DIR=/srv/app
 ENV SRC_DIR=${APP_DIR}/src
-ENV CKAN_DIR=${SRC_DIR}/ckan \
+ENV CKAN_DIR=/usr/local/lib/python3.12/site-packages/ckan \
     DATA_DIR=${APP_DIR}/data
 WORKDIR ${APP_DIR}
 COPY pip.conf /etc/pip.conf
@@ -25,6 +25,7 @@ FROM configured_base AS base_ckan_build
 RUN \
   apk add --no-cache \
     bash \
+    uv \
     python3-dev \
     git \
     curl \
@@ -43,14 +44,16 @@ RUN \
     libffi-dev \
     libxml2-dev \
     libxslt-dev
-
-COPY ckan-requirements.txt .
+COPY ckan-requirements.txt extension-requirements.txt ${WORKDIR}
 
 RUN \
   # Create the src and pip cache directory
   mkdir -p ${SRC_DIR} && \
   # Fetch and build CKAN and requirements
-  pip wheel --wheel-dir=/wheels -r ckan-requirements.txt
+  pip wheel --wheel-dir=/wheels -r ckan-requirements.txt  && \
+  # Fetch and build CKAN extension requirements \
+  pip wheel --wheel-dir=/wheels -r extension-requirements.txt
+
 
 
 #
@@ -62,6 +65,7 @@ FROM configured_base AS base_ckan
 RUN \
   apk add --no-cache \
       git \
+      uv \
       gettext \
       curl \
       postgresql-client \
@@ -77,7 +81,7 @@ RUN \
 COPY --from=base_ckan_build /wheels /srv/app/wheels
 
 # Copy configuration
-COPY ckan-requirements.txt ${SRC_DIR}/ckan-requirements.txt
+COPY ckan-requirements.txt extension-requirements.txt ${WORKDIR}
 COPY setup/app ${APP_DIR}
 
 RUN \
@@ -85,8 +89,8 @@ RUN \
   mkdir -p ${SRC_DIR} && \
   mkdir -p ${DATA_DIR} && \
   # Install CKAN and requirements
-  pip install --find-links=/srv/app/wheels -r ${SRC_DIR}/ckan-requirements.txt && \
-  pip install -e git+https://github.com/ckan/ckan.git@ckan-2.11.7#egg=ckan && \
+  uv pip install --system --find-links=/srv/app/wheels -r ckan-requirements.txt && \
+  uv pip install --system --find-links=/srv/app/wheels -r extension-requirements.txt && \
   # Configure environment
   addgroup -g 92 ckan && \
   adduser -u 92 -h ${APP_DIR} -H -D -G ckan ckan && \
@@ -129,6 +133,9 @@ ENV PROJ_DIR=/usr \
     EXT_DIR=${APP_DIR}/ckanext \
     WWW_DIR=/var/www
 
+# Copy runtime requirements file
+COPY requirements.txt .
+
 # Install required packages
 RUN \
   apk add --no-cache \
@@ -146,18 +153,9 @@ RUN \
       geos-dev \
       libpq-dev \
       util-linux \
-      nfs-utils && \
-  pip install \
-    jinja2-cli \
-    supervisor \
-    cryptography \
-    ndg-httpsclient \
-    pyasn1 \
-    polib \
-    botocore \
-    "numpy < 2" \
-    boto \
-    boto3
+      nfs-utils
+
+RUN uv pip install --system -r requirements.txt
 
 # copy app files
 COPY scripts ${SCRIPT_DIR}
@@ -168,15 +166,15 @@ COPY cron ${CRON_DIR}
 COPY src/ckan/patches ${SRC_DIR}/ckan/patches
 
 # apply patches
-RUN cd ${SRC_DIR}/ckan && \
-    patch --strip=1 --input=patches/enable_multiple_image_uploads.patch && \
-    patch --strip=1 --input=patches/remove-ckan-fontawesome.patch && \
-    patch --strip=1 --input=patches/group_include_extras.patch && \
-    patch --strip=1 --input=patches/remove_gravatar.patch && \
-    patch --strip=1 --input=patches/implement_is_required_for_image_upload.patch && \
-    patch --strip=1 --input=patches/add_drafts_to_search.patch && \
-    patch --strip=1 --input=patches/iauthenticator_fix.patch && \
-    patch --strip=1 --input=patches/add_check_if_old_api_keys_are_used.patch
+RUN cd ${CKAN_DIR}/.. && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/enable_multiple_image_uploads.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/remove-ckan-fontawesome.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/group_include_extras.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/remove_gravatar.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/implement_is_required_for_image_upload.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/add_drafts_to_search.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/iauthenticator_fix.patch && \
+    patch --strip=1 --input=${SRC_DIR}/ckan/patches/add_check_if_old_api_keys_are_used.patch
 
 RUN \
   # Make scripts executable
@@ -223,10 +221,10 @@ FROM ckan_build AS ckan_development
 
 ENV DEV_MODE=true
 
+COPY dev-requirements.txt .
 RUN \
   # install ckan dev requirements
-  pip install -r ${SRC_DIR}/ckan/dev-requirements.txt && \
-  pip install pytest-ckan && \
+  uv pip install --system -r dev-requirements.txt && \
   # enable sudo for ckan user
   apk add --no-cache sudo && \
   addgroup sudo && \
@@ -241,57 +239,14 @@ USER ckan
 
 ENTRYPOINT ["/srv/app/scripts/entrypoint_ckan.sh"]
 
-#
-# Modules build (for production)
-#
-FROM configured_base AS modules_build
-
-# setup env vars:
-ENV APP_DIR=/srv/app \
-    EXT_DIR=${APP_DIR}/ckanext
-
-# install required packages
-RUN apk add --no-cache curl nodejs libjpeg
-
-# Copy extensions
-COPY ckanext/ ${EXT_DIR}/
-
-# Add module configuration here
-
+# 
 #
 # Production image
 #
 FROM ckan_build AS production
 
-# Install uwsgitop for stats analyzing
-RUN pip install uwsgitop
-
-# Install extension requirements (order in ascending probability of changes)
-COPY ckanext/ckanext-forcetranslation/requirements.txt ${EXT_DIR}/ckanext-forcetranslation/requirements.txt
-COPY ckanext/ckanext-archiver/requirements.txt ${EXT_DIR}/ckanext-archiver/requirements.txt
-COPY ckanext/ckanext-dcat/requirements.txt ${EXT_DIR}/ckanext-dcat/requirements.txt
-COPY ckanext/ckanext-drupal8/requirements.txt ${EXT_DIR}/ckanext-drupal8/requirements.txt
-COPY ckanext/ckanext-hierarchy/requirements.txt ${EXT_DIR}/ckanext-hierarchy/requirements.txt
-COPY ckanext/ckanext-spatial/requirements.txt ${EXT_DIR}/ckanext-spatial/requirements.txt
-COPY ckanext/ckanext-statistics/requirements.txt ${EXT_DIR}/ckanext-statistics/requirements.txt
-COPY ckanext/ckanext-matomo/requirements.txt ${EXT_DIR}/ckanext-matomo/requirements.txt
-COPY ckanext/ckanext-fluent/requirements.txt ${EXT_DIR}/ckanext-fluent/requirements.txt
-COPY ckanext/ckanext-qa/requirements.txt ${EXT_DIR}/ckanext-qa/requirements.txt
-COPY ckanext/ckanext-showcase/requirements.txt ${EXT_DIR}/ckanext-showcase/requirements.txt
-COPY ckanext/ckanext-report/requirements.txt ${EXT_DIR}/ckanext-report/requirements.txt
-COPY ckanext/ckanext-sixodp_showcase/requirements.txt ${EXT_DIR}/ckanext-sixodp_showcase/requirements.txt
-COPY ckanext/ckanext-sixodp_showcasesubmit/requirements.txt ${EXT_DIR}/ckanext-sixodp_showcasesubmit/requirements.txt
-COPY ckanext/ckanext-ytp_tasks/requirements.txt ${EXT_DIR}/ckanext-ytp_tasks/requirements.txt
-COPY ckanext/ckanext-harvest/requirements.txt ${EXT_DIR}/ckanext-harvest/requirements.txt
-COPY ckanext/ckanext-cloudstorage/requirements.txt ${EXT_DIR}/ckanext-cloudstorage/requirements.txt
-COPY ckanext/ckanext-organizationapproval/requirements.txt ${EXT_DIR}/ckanext-organizationapproval/requirements.txt
-COPY ckanext/ckanext-advancedsearch/requirements.txt ${EXT_DIR}/ckanext-advancedsearch/requirements.txt
-COPY ckanext/ckanext-apis/requirements.txt ${EXT_DIR}/ckanext-apis/requirements.txt
-COPY ckanext/ckanext-ytp_main/requirements.txt ${EXT_DIR}/ckanext-ytp_main/requirements.txt
-RUN ${SCRIPT_DIR}/install_extension_requirements.sh
-
-# copy extensions
-COPY --from=modules_build ${EXT_DIR} ${EXT_DIR}
+# copy extension code
+COPY ckanext/ ${EXT_DIR}/
 
 RUN \
   # install extensions

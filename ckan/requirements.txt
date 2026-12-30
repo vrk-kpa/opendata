@@ -1,0 +1,11 @@
+uwsgitop
+jinja2-cli
+supervisor
+cryptography
+ndg-httpsclient
+pyasn1
+polib
+botocore
+numpy < 2
+boto
+boto3

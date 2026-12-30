@@ -150,7 +150,6 @@ echo "uninstall modules.."
 [[ "$MODULE_INFO" == *"transliterate_filenames"* ]] && drush pm:uninstall -y transliterate_filenames
 [[ "$MODULE_INFO" == *"drush_language"* ]] && drush pm:uninstall -y drush_language
 [[ "$MODULE_INFO" == *"menu_item_role_access"* ]] && drush pm:uninstall -y menu_item_role_access
-[[ "$MODULE_INFO" == *"avoindata_events"* ]]            && drush pm:uninstall -y avoindata_events
 [[ "$MODULE_INFO" == *"contact"* ]]                       && drush pm:uninstall -y contact
 
 # enable modules
@@ -196,17 +195,7 @@ drush config:delete editor.editor.full_html                                     
 
 # enable custom modules
 echo "enable custom modules.."
-[[ "$MODULE_INFO" != *"avoindata_header"* ]]            && drush pm:enable -y avoindata_header
-[[ "$MODULE_INFO" != *"avoindata_servicemessage"* ]]    && drush pm:enable -y avoindata_servicemessage
-[[ "$MODULE_INFO" != *"avoindata_hero"* ]]              && drush pm:enable -y avoindata_hero
-[[ "$MODULE_INFO" != *"avoindata_categories"* ]]        && drush pm:enable -y avoindata_categories
-[[ "$MODULE_INFO" != *"avoindata_explore"* ]]           && drush pm:enable -y avoindata_explore
-[[ "$MODULE_INFO" != *"avoindata_newsfeed"* ]]          && drush pm:enable -y avoindata_newsfeed
-[[ "$MODULE_INFO" != *"avoindata_footer"* ]]            && drush pm:enable -y avoindata_footer
-[[ "$MODULE_INFO" != *"avoindata_articles"* ]]          && drush pm:enable -y avoindata_articles
-[[ "$MODULE_INFO" != *"avoindata_guide"* ]]             && drush pm:enable -y avoindata_guide
-[[ "$MODULE_INFO" != *"avoindata_user"* ]]              && drush pm:enable -y avoindata_user
-[[ "$MODULE_INFO" != *"avoindata_ckeditor5_plugins"* ]]  && drush pm:enable -y avoindata_ckeditor5_plugins
+[[ "$MODULE_INFO" != *"avoindata_site"* ]]              && drush pm:enable -y avoindata_site
 
 # enable custom theme + reload themes
 echo "enable theme and install theme configurations.."
@@ -218,10 +207,7 @@ drush config:import -y --partial --source ${THEME_DIR}/avoindata/config/install
 # NOTE: ansible role skips errors with this condition:
 #       result.rc == 1 and 'The source directory does not exist. The source is not a directory.' not in result.stderr and 'already exists' not in result.stderr
 echo "import module configurations.."
-drush config:import -y --partial --source ${MOD_DIR}/avoindata-header/config/install           || true
-drush config:import -y --partial --source ${MOD_DIR}/avoindata-footer/config/install           || true
-drush config:import -y --partial --source ${MOD_DIR}/avoindata-articles/config/install         || true
-drush config:import -y --partial --source ${MOD_DIR}/avoindata-guide/config/install            || true
+drush config:import -y --partial --source ${MOD_DIR}/avoindata-site/config/optional           || true
 
 # apply jinja2 templates
 jinja2 --format=yaml ${TEMPLATE_DIR}/site_config/avoindata.settings.yml.j2    -o ${APP_DIR}/site_config/avoindata.settings.yml

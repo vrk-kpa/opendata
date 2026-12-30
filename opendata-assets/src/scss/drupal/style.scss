@@ -466,8 +466,6 @@ p:last-child,
 .avoindata-block-items {
   display: flex;
   justify-content: center;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
   flex-flow: row wrap;
   max-width: 1500px;
   margin-left: auto;
@@ -839,8 +837,6 @@ p:last-child,
 .avoindata-newsfeed-items {
   display: flex;
   justify-content: space-evenly;
-  -webkit-box-orient: horizontal;
-  -webkit-box-direction: normal;
   flex-flow: row wrap;
 }
 

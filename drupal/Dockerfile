@@ -4,7 +4,7 @@ ARG SECRET_NPMRC
 #
 # Drupal build, minor tagged as composers handles specific version
 #
-FROM drupal:11.4-php8.4-fpm-alpine3.23@sha256:1d04d2d783cf717c2409af5224fbe5cdcfb8342f17a5386ec72f5e449d7dea54 AS drupal_build
+FROM drupal:11.4-php8.4-fpm-alpine3.25@sha256:d22a007b7c11a7f23ea39935d4ae5e5a6766159add25084e41779f65ce8842f6 AS drupal_build
 
 # install required packages
 RUN apk add --no-cache \
@@ -89,19 +89,8 @@ ENV MOD_DIR=${WEB_DIR}/modules
 
 # copy custom modules
 RUN mkdir -p ${MOD_DIR} && mkdir -p ${WEB_DIR}/frontend
-COPY modules/avoindata-header               ${MOD_DIR}/avoindata-header/
-COPY modules/avoindata-servicemessage       ${MOD_DIR}/avoindata-servicemessage/
-COPY modules/avoindata-hero                 ${MOD_DIR}/avoindata-hero/
-COPY modules/avoindata-categories           ${MOD_DIR}/avoindata-categories/
-COPY modules/avoindata-explore              ${MOD_DIR}/avoindata-explore/
-COPY modules/avoindata-newsfeed             ${MOD_DIR}/avoindata-newsfeed/
-COPY modules/avoindata-footer               ${MOD_DIR}/avoindata-footer/
-COPY modules/avoindata-articles             ${MOD_DIR}/avoindata-articles/
-COPY modules/avoindata-events               ${MOD_DIR}/avoindata-events/
-COPY modules/avoindata-guide                ${MOD_DIR}/avoindata-guide/
-COPY modules/avoindata-user                 ${MOD_DIR}/avoindata-user/
-COPY modules/avoindata-theme                ${MOD_DIR}/avoindata-theme/
-COPY modules/avoindata-ckeditor5-plugins    ${MOD_DIR}/avoindata-ckeditor5-plugins/
+COPY modules/avoindata-site                ${MOD_DIR}/avoindata-site/
+COPY modules/avoindata-theme               ${MOD_DIR}/avoindata-theme/
 
 
 #

@@ -14,7 +14,8 @@ body {
   background: tokens.$fi-color-depth-light3;
 
   a {
-    word-break: break-word;
+    word-break: normal;
+    overflow-wrap: break-word;
   }
 }
 

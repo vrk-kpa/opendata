@@ -2,7 +2,7 @@ langcode: fi
 status: true
 dependencies:
   module:
-    - avoindata_header
+    - avoindata_site
   theme:
     - avoindata
 id: avoindata_search
@@ -14,5 +14,5 @@ plugin: avoindata_search
 settings:
   id: avoindata_search
   label: 'Avoindata search'
-  provider: avoindata_search
+  provider: avoindata_site
   label_display: '0'

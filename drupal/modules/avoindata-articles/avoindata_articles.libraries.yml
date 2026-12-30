@@ -1,4 +1,0 @@
-avoindata_articles:
-  version: 1.x
-  js:
-    src/js/avoindata_articles.js: {}

@@ -57,26 +57,6 @@ textarea {
   color: $input-readonly;
 }
 
-@-webkit-viewport {
-  width: device-width;
-}
-
-@-moz-viewport {
-  width: device-width;
-}
-
-@viewport {
-  width: device-width;
-}
-
-@viewport {
-  width: device-width;
-}
-
-@viewport {
-  width: device-width;
-}
-
 ::selection {
   background: tokens.$fi-color-brand-base;
   color: tokens.$fi-color-white-base;

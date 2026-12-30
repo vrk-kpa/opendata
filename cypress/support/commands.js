@@ -409,7 +409,7 @@ Cypress.Commands.add('add_showcase_user', () => {
 */
 let USER_TOKENS = {}
 Cypress.Commands.add('reset_db', () => {
-    if (Cypress.env('resetDB') === true) {
+    if (Cypress.expose('resetDB') === true) {
       cy.request({
           method: 'POST',
           url: '/data/api/action/reset',

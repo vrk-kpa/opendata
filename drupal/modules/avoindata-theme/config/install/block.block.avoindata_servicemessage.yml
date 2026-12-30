@@ -2,6 +2,7 @@ langcode: fi
 status: true
 dependencies:
   module:
+    - avoindata_site
     - system
   theme:
     - avoindata
@@ -14,5 +15,5 @@ plugin: avoindata_servicemessage
 settings:
   id: avoindata_servicemessage
   label: 'Avoindata Servicemessage'
-  provider: avoindata_servicemessage
+  provider: avoindata_site
   label_display: '0'

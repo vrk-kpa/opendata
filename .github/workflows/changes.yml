@@ -30,6 +30,9 @@ on:
       environment:
         description: "Changes in docker environment"
         value: ${{ jobs.changes_in_containers.outputs.environment }}
+      tests:
+        description: "Changes in cypress tests"
+        value: ${{ jobs.changes_in_containers.outputs.tests }}
 
 jobs:
   changes_in_containers:
@@ -44,6 +47,7 @@ jobs:
       assets: ${{ steps.filter.outputs.assets }}
       postgres: ${{ steps.filter.outputs.postgres }}
       environment: ${{ steps.filter.outputs.environment }}
+      tests: ${{ steps.filter.outputs.tests }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -69,3 +73,6 @@ jobs:
             nginx: docker/nginx/**
             assets: opendata-assets/**
             environment: docker/*
+            tests: 
+              - cypress/**
+              - package.json
