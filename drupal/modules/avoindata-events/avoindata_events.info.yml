@@ -1,6 +1,0 @@
-name: Avoindata Events page
-type: module
-description: Shows Events page
-package: Custom
-core: 8.x
-core_version_requirement: ^10 || ^11

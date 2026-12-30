@@ -1,6 +1,0 @@
-name: Avoindata Hero
-type: module
-description: Creates a hero component
-package: Custom
-core: 8.x
-core_version_requirement: ^10 || ^11

@@ -180,7 +180,7 @@ const drupal =  (done) => {
    ], done)
  }
 
-// Copy toolbar styles to avoindata-ckeditor5-plugins
+// Copy toolbar icons to the avoindata-site CKEditor 5 plugins
 const toolbarIcons = (done) => {
   pump([
     gulp.src('src/toolbar-icons/*.svg'),

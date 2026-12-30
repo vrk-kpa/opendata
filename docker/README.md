@@ -144,18 +144,6 @@ services:
       target: drupal_development
     volumes:
       - ../drupal/modules/avoindata-site/:/opt/drupal/web/modules/avoindata-site
-      - ../drupal/modules/avoindata-header/:/opt/drupal/web/modules/avoindata-header
-      - ../drupal/modules/avoindata-servicemessage/:/opt/drupal/web/modules/avoindata-servicemessage
-      - ../drupal/modules/avoindata-hero/:/opt/drupal/web/modules/avoindata-hero
-      - ../drupal/modules/avoindata-categories/:/opt/drupal/web/modules/avoindata-categories
-      - ../drupal/modules/avoindata-newsfeed/:/opt/drupal/web/modules/avoindata-newsfeed
-      - ../drupal/modules/avoindata-explore/:/opt/drupal/web/modules/avoindata-explore
-      - ../drupal/modules/avoindata-footer/:/opt/drupal/web/modules/avoindata-footer
-      - ../drupal/modules/avoindata-articles/:/opt/drupal/web/modules/avoindata-articles
-      - ../drupal/modules/avoindata-events/:/opt/drupal/web/modules/avoindata-events
-      - ../drupal/modules/avoindata-guide/:/opt/drupal/web/modules/avoindata-guide
-      - ../drupal/modules/avoindata-user/:/opt/drupal/web/modules/avoindata-user
-      - ../drupal/modules/avoindata-ckeditor5-plugins/:/opt/drupal/web/modules/avoindata-ckeditor5-plugins
       - ../drupal/modules/avoindata-theme:/opt/drupal/web/themes/avoindata
       - ../opendata-assets:/opt/drupal/web/modules/opendata-assets
       - /opt/drupal/web/modules/opendata-assets/node_modules/
