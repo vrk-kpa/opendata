@@ -59,7 +59,8 @@ export class CreateDatabasesAndUsers extends Construct {
             "mysql2",
             "oracledb",
             "tedious",
-            "pg-query-stream"
+            "pg-query-stream",
+            "mariadb"
           ]
         }
       })
